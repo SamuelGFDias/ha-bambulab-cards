@@ -20,9 +20,9 @@ export function formatTimeRemaining(minutes: number): string {
   if (hours === 0) {
     return `${remainingMinutes}m`;
   } else if (remainingMinutes === 0) {
-    return `${hours}hr`;
+    return `${hours}h`;
   } else {
-    return `${hours}hr ${remainingMinutes}m`;
+    return `${hours}h ${remainingMinutes}m`;
   }
 }
 
@@ -151,7 +151,7 @@ export function getEmptyTrayLabel(hass, entity_id: string): string {
   // Example localization key:
   // "component.bambu_lab.entity.sensor.tray.state_attributes.empty.name"
   const key = `component.bambu_lab.entity.${domain}.${translationKey}.state_attributes.empty.name`;
-  return hass.localize?.(key) || EMPTY_TRAY;
+  return hass.localize?.(key) || "Vazio";
 }
 
 // A tray's "name" or "type" attribute for display

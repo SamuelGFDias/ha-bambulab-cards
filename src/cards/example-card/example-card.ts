@@ -7,8 +7,8 @@ import EntityProvider from "../shared-components/entity-provider";
 
 registerCustomCard({
   type: EXAMPLE_CARD_NAME,
-  name: "Bambu Lab Example Card",
-  description: "Card for Example",
+  name: "Bambu Lab - Cartão de exemplo",
+  description: "Cartão de exemplo",
 });
 
 @customElement(EXAMPLE_CARD_NAME)
@@ -35,7 +35,7 @@ export class ExampleCard extends EntityProvider {
 
   setConfig(config) {
     if (!config.printer) {
-      throw new Error("You need to define a device_id");
+      throw new Error("Você precisa definir um device_id");
     }
     this._config = config;
     this._device_id = config.printer;

@@ -19,6 +19,8 @@ export class Spool extends LitElement {
   @property({ type: Boolean }) public spool_anim_reflection: boolean = true;
   @property({ type: Boolean }) public spool_anim_wiggle: boolean = true;
   @property({ type: Boolean }) public show_remaining: boolean = true;
+  // The tray number shown on the spool; nothing is shown while it is not set
+  @property({ type: Number })  public slot_number?: number;
   @property({ type: String })  public entity_id!: string;
   @property({ type: String })  public remaining_entity?: string;
   @property({ type: String })  public drying_entity?: string;
@@ -116,6 +118,14 @@ export class Spool extends LitElement {
               </div>
               <div class="ha-bambulab-spool-side"></div>
             </div>
+            ${this.slot_number !== undefined
+              ? html`<span
+                  class="slot-number"
+                  title="Slot ${this.slot_number}"
+                  aria-label="Slot ${this.slot_number}"
+                  >${this.slot_number}</span
+                >`
+              : nothing}
           </div>
           ${this.show_type
             ? html` <div class="ha-bambulab-spool-info-container">
@@ -142,7 +152,7 @@ export class Spool extends LitElement {
     const drying = this.dryingLabel();
     if (drying) {
       return html`
-        <div class="remaining-percent drying" title="Drying time left: ${drying}">
+        <div class="remaining-percent drying" title="Tempo restante de secagem: ${drying}">
           <p><ha-icon icon="mdi:heat-wave" aria-hidden="true"></ha-icon>${drying}</p>
         </div>
       `;

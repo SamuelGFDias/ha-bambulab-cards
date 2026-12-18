@@ -16,9 +16,9 @@ describe("amsHeaterStatus", () => {
     expect(amsHeaterStatus(hass(), undefined, undefined)).toBeUndefined();
   });
 
-  it("shows Drying while drying mode is on and the heater runs", () => {
+  it("shows Secando while drying mode is on and the heater runs", () => {
     const status = amsHeaterStatus(hass("on", "on"), POWER, DRYING);
-    expect(status).toMatchObject({ label: "Drying", icon: "mdi:heating-coil", color: "#ff7800", entityId: DRYING });
+    expect(status).toMatchObject({ label: "Secando", icon: "mdi:heating-coil", color: "#ff7800", entityId: DRYING });
   });
 
   it("shows Auto while drying mode waits for the turn-on humidity", () => {
@@ -26,9 +26,9 @@ describe("amsHeaterStatus", () => {
   });
 
   it("shows On and Off under manual control", () => {
-    expect(amsHeaterStatus(hass("on", "off"), POWER, DRYING)?.label).toBe("On");
+    expect(amsHeaterStatus(hass("on", "off"), POWER, DRYING)?.label).toBe("Ligado");
     expect(amsHeaterStatus(hass("off", "off"), POWER, DRYING)).toMatchObject({
-      label: "Off",
+      label: "Desligado",
       icon: "mdi:radiator-off",
       color: "white",
     });
@@ -36,11 +36,11 @@ describe("amsHeaterStatus", () => {
 
   it("shows Limit when the maximum runtime locked the heater out", () => {
     const status = amsHeaterStatus(hass("off", "on", true), POWER, DRYING);
-    expect(status).toMatchObject({ label: "Limit", icon: "mdi:timer-alert-outline", color: "#ffb300" });
+    expect(status).toMatchObject({ label: "Limite", icon: "mdi:timer-alert-outline", color: "#ffb300" });
   });
 
   it("opens the plug when there is no drying-mode switch", () => {
-    expect(amsHeaterStatus(hass("on"), POWER, undefined)).toMatchObject({ label: "On", entityId: POWER });
+    expect(amsHeaterStatus(hass("on"), POWER, undefined)).toMatchObject({ label: "Ligado", entityId: POWER });
   });
 
   it("uses the given idle colour", () => {

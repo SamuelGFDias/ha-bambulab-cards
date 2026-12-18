@@ -20,7 +20,7 @@ function isOn(hass, entityId?: string): boolean {
 
 /* What the heater is doing, or undefined when the AMS has no heater:
    Drying (drying mode on and heating), Auto (drying mode on, waiting for the turn-on humidity),
-   On / Off (the plug under manual control), Limit (the maximum runtime locked it out). */
+   Ligado / Desligado (the plug under manual control), Limit (the maximum runtime locked it out). */
 export function amsHeaterStatus(
   hass,
   powerEntityId?: string,
@@ -36,7 +36,7 @@ export function amsHeaterStatus(
   return {
     entityId,
     icon: lockout ? "mdi:timer-alert-outline" : heating ? "mdi:heating-coil" : "mdi:radiator-off",
-    label: lockout ? "Limit" : auto ? (heating ? "Drying" : "Auto") : heating ? "On" : "Off",
+    label: lockout ? "Limite" : auto ? (heating ? "Secando" : "Auto") : heating ? "Ligado" : "Desligado",
     color: lockout ? LOCKOUT_COLOR : heating ? HEATING_COLOR : idleColor,
   };
 }

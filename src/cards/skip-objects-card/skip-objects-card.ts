@@ -20,8 +20,8 @@ import "~/cards/shared-components/skip-objects";
 
 registerCustomCard({
   type: SKIP_OBJECTS_CARD_NAME,
-  name: "Bambu Lab Skip Objects Card",
-  description: "A single button that opens the Skip Objects dialog for a Bambu Lab printer",
+  name: "Bambu Lab - Cartão de pular objetos",
+  description: "Um botão que abre a janela de pular objetos de uma impressora Bambu Lab",
 });
 
 /**
@@ -56,7 +56,7 @@ export class SkipObjectsCard extends EntityProvider {
 
   setConfig(config) {
     if (!config.printer) {
-      throw new Error("You need to select a Printer");
+      throw new Error("Você precisa selecionar uma impressora");
     }
 
     this._device_id = config.printer;
@@ -100,7 +100,7 @@ export class SkipObjectsCard extends EntityProvider {
 
   render() {
     const enabled = this.#isEnabled();
-    const title = enabled ? this._name : `${this._name} (not available)`;
+    const title = enabled ? this._name : `${this._name} (indisponível)`;
 
     return html`
       <ha-card>

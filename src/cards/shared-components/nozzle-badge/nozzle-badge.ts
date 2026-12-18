@@ -87,7 +87,7 @@ export class NozzleBadge extends LitElement {
   render() {
     const label = connectedNozzleLabel(this.hass, this.entityId);
     if (!label) return nothing;
-    const description = `Feeds nozzle: ${label}`;
+    const description = `Alimenta o bico: ${label}`;
     return html`<span
       class="badge"
       role="button"

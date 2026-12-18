@@ -31,8 +31,8 @@ import EntityProvider from "../shared-components/entity-provider";
 
 registerCustomCard({
   type: PRINT_STATUS_CARD_NAME,
-  name: "Bambu Lab Print Status Card",
-  description: "Graphical status card for Bambu Lab Printers",
+  name: "Bambu Lab - Cartão de status da impressão",
+  description: "Cartão gráfico de status para impressoras Bambu Lab",
 });
 
 interface EntityUX {
@@ -441,7 +441,7 @@ export class PrintStatusCard extends EntityProvider {
 
   setConfig(config) {
     if (!config.printer) {
-      throw new Error("You need to select a Printer");
+      throw new Error("Você precisa selecionar uma impressora");
     }
 
     this._storageKey = `${PRINT_STATUS_CARD_NAME}-${hashConfig(config)}`;
@@ -725,7 +725,7 @@ export class PrintStatusCard extends EntityProvider {
                 src="${this._coverImageUrl}"
                 @error="${this._handleCoverImageError}"
                 @load="${this._handleCoverImageLoad}"
-                alt="Cover Image"
+                alt="Imagem de capa"
               />
             `;
           }

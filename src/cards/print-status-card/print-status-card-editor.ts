@@ -24,18 +24,18 @@ export class PrintControlCardEditor extends LitElement {
     const schema: any[] = [
       {
         name: "printer",
-        label: "Printer",
+        label: "Impressora",
         selector: { device: { filter: filterCombinations } },
       },
       {
         name: "style",
-        label: "Card Style",
+        label: "Estilo do cartão",
         selector: {
           select: {
             options: [
-              { label: "Simple", value: "simple" },
-              { label: "Minimal", value: "minimal" },
-              { label: "Graphic", value: "graphic" },
+              { label: "Simples", value: "simple" },
+              { label: "Mínimo", value: "minimal" },
+              { label: "Gráfico", value: "graphic" },
             ],
           },
         },
@@ -44,26 +44,26 @@ export class PrintControlCardEditor extends LitElement {
 
     const coverProgress = {
       name: "cover_progress",
-      label: "Fill cover image with print progress",
+      label: "Preencher a imagem de capa com o progresso da impressão",
       selector: { boolean: true },
     };
 
     if (this._config?.style === "simple") {
       schema.push({
         name: "ams_style",
-        label: "AMS display",
+        label: "Exibição do AMS",
         selector: {
           select: {
             options: [
-              { label: "Spools", value: "spool" },
-              { label: "Gauges", value: "gauge" },
+              { label: "Carretéis", value: "spool" },
+              { label: "Medidores", value: "gauge" },
             ],
           },
         },
       });
       schema.push({
         name: "hide_controls",
-        label: "Hide controls",
+        label: "Ocultar controles",
         selector: { boolean: true },
       });
       schema.push(coverProgress);
@@ -72,13 +72,13 @@ export class PrintControlCardEditor extends LitElement {
     if (this._config?.style === "minimal") {
       schema.push({
         name: "show_printer_name",
-        label: "Show printer name",
+        label: "Mostrar nome da impressora",
         selector: { boolean: true },
       });
 
       schema.push({
         name: "show_cover",
-        label: "Show cover",
+        label: "Mostrar capa",
         selector: { boolean: true },
       });
 
@@ -86,12 +86,12 @@ export class PrintControlCardEditor extends LitElement {
         schema.push(coverProgress);
         schema.push({
           name: "cover_position",
-          label: "Cover position",
+          label: "Posição da capa",
           selector: {
             select: {
               options: [
-                { label: "Left", value: "left" },
-                { label: "Right", value: "right" },
+                { label: "Esquerda", value: "left" },
+                { label: "Direita", value: "right" },
               ],
             },
           },
@@ -100,19 +100,19 @@ export class PrintControlCardEditor extends LitElement {
 
       schema.push({
         name: "show_camera_feed",
-        label: "Show camera feed",
+        label: "Mostrar imagem da câmera",
         selector: { boolean: true },
       });
 
       if (this._config?.show_camera_feed) {
         schema.push({
           name: "camera_position",
-          label: "Camera position",
+          label: "Posição da câmera",
           selector: {
             select: {
               options: [
-                { label: "Right", value: "right" },
-                { label: "Left", value: "left" },
+                { label: "Direita", value: "right" },
+                { label: "Esquerda", value: "left" },
               ],
             },
           },
@@ -123,30 +123,30 @@ export class PrintControlCardEditor extends LitElement {
     const customEntities: any[] = [
       {
         name: "custom_humidity",
-        label: "Custom humidity sensor",
+        label: "Sensor de umidade personalizado",
         selector: { entity: { domain: "sensor" } },
       },
       {
         name: "custom_temperature",
-        label: "Custom temperature Sensor",
+        label: "Sensor de temperatura personalizado",
         selector: { entity: { domain: "sensor" } },
       },
       {
         name: "custom_light",
-        label: "Custom light",
+        label: "Luz personalizada",
         selector: { entity: { domain: "light" } },
       },
       // The minimal style has no room for the second light
       ...(this._config?.style !== "minimal"
         ? [{
             name: "custom_light_2",
-            label: "Second light",
+            label: "Segunda luz",
             selector: { entity: { domain: ["light", "switch"] } },
           }]
         : []),
       {
         name: "custom_power",
-        label: "Power switch",
+        label: "Interruptor de energia",
         selector: { entity: { domain: "switch" } },
       },
     ];
@@ -155,7 +155,7 @@ export class PrintControlCardEditor extends LitElement {
     if (this._config?.style !== "minimal") {
       customEntities.push({
         name: "custom_power_usage",
-        label: "Power usage sensor",
+        label: "Sensor de consumo de energia",
         selector: { entity: { domain: "sensor", device_class: "power" } },
       });
     }
@@ -163,7 +163,7 @@ export class PrintControlCardEditor extends LitElement {
     if (this._config?.style === "simple") {
       customEntities.push({
         name: "custom_camera",
-        label: "Custom camera",
+        label: "Câmera personalizada",
         selector: { entity: { domain: "camera" } },
       });
     }
@@ -171,7 +171,7 @@ export class PrintControlCardEditor extends LitElement {
     schema.push({
       name: "custom_entities",
       type: "expandable",
-      title: "Custom entities",
+      title: "Entidades personalizadas",
       expanded: false,
       flatten: true,
       schema: customEntities,

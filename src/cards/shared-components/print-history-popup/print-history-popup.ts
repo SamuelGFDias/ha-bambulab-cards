@@ -126,7 +126,7 @@ export class PrintHistoryPopup extends LitElement {
   }
 
   #formatBytesRounded(bytes: number): string {
-    if (bytes === 0) return "None";
+    if (bytes === 0) return "Nenhum";
 
     const k = 1024;
     const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
@@ -355,7 +355,7 @@ export class PrintHistoryPopup extends LitElement {
 
     try {
       if (this._pendingCacheClearDeviceIds.length === 0) {
-        throw new Error("No printer device found for the current selection");
+        throw new Error("Nenhuma impressora encontrada para a seleção atual");
       }
 
       await Promise.all(this._pendingCacheClearDeviceIds.map(device_id =>
@@ -471,7 +471,7 @@ export class PrintHistoryPopup extends LitElement {
       }
     } catch (e) {
       console.error('Error signing timelapse path:', e);
-      this._timelapseError = 'Failed to load timelapse video';
+      this._timelapseError = 'Falha ao carregar o vídeo do timelapse';
       this.#closeTimelapse();
     }
   }
@@ -484,7 +484,7 @@ export class PrintHistoryPopup extends LitElement {
       link.click();
     } catch (e) {
       console.error('Error signing timelapse path:', e);
-      this._timelapseError = 'Failed to download timelapse video';
+      this._timelapseError = 'Falha ao baixar o vídeo do timelapse';
     }
   }
 
@@ -525,7 +525,7 @@ export class PrintHistoryPopup extends LitElement {
     }
 
     // Tab bar
-    const tabLabels = ["Print History", "Timelapse Videos"];
+    const tabLabels = ["Histórico de impressões", "Vídeos de timelapse"];
     const renderTabs = html`
       <div class="print-history-tabs">
         ${tabLabels.map((label, i) => html`
@@ -546,8 +546,8 @@ export class PrintHistoryPopup extends LitElement {
       <div class="print-history-controls">
         <div class="print-history-filters">
           <select class="printer-filter" @change=${(e) => { this._selectedPrinter = e.target.value; this._refreshFiles(); }}>
-            <option value="all" ?selected=${this._selectedPrinter === "all"}>All Prints</option>
-            <option value="compatible" ?selected=${this._selectedPrinter === "compatible"}>Compatible Prints</option>
+            <option value="all" ?selected=${this._selectedPrinter === "all"}>Todas as impressões</option>
+            <option value="compatible" ?selected=${this._selectedPrinter === "compatible"}>Impressões compatíveis</option>
             ${this._printerOptions.map(printer => html`
               <option value="${printer.serial}" ?selected=${this._selectedPrinter === printer.serial}>
                 ${printer.name}
@@ -557,19 +557,19 @@ export class PrintHistoryPopup extends LitElement {
           <input
             type="text"
             class="print-history-search"
-            placeholder="Search by filename..."
+            placeholder="Buscar por nome do arquivo..."
             .value=${this._searchQuery}
             @input=${(e: any) => { this._searchQuery = e.target.value; }}
           />
         </div>
         <div class="print-history-cache-size">
-          <span>${this.#countModels(filteredFiles)} models / ${this.#formatMegabytes(this.#sumFileSizes(filteredFiles))}</span>
+          <span>${this.#countModels(filteredFiles)} modelos / ${this.#formatMegabytes(this.#sumFileSizes(filteredFiles))}</span>
           <button
             class="print-history-clear-btn"
             type="button"
             @click=${() => this.#requestCacheClear("prints")}
             ?disabled=${this._clearingCache}>
-            Clear Cache
+            Limpar cache
           </button>
         </div>
       </div>
@@ -577,13 +577,13 @@ export class PrintHistoryPopup extends LitElement {
         <div class="print-history-error">${this._error}</div>
       ` : nothing}
       ${this._loading ? html`
-        <div class="print-history-loading">Loading files...</div>
+        <div class="print-history-loading">Carregando arquivos...</div>
       ` : filteredFiles.length === 0 ? html`
         <div class="print-history-empty">
           <div class="print-history-empty-icon">📁</div>
-          <div>No cached files found</div>
+          <div>Nenhum arquivo em cache encontrado</div>
           <div class="print-history-empty-subtitle">
-            Enable file cache in your Bambu Lab integration settings
+            Ative o cache de arquivos nas configurações da integração Bambu Lab
           </div>
         </div>
       ` : html`
@@ -607,8 +607,8 @@ export class PrintHistoryPopup extends LitElement {
                   })()}
                   <button
                     class="print-history-delete-btn"
-                    title=${this._deletingFiles.has(file.path) ? 'Deleting' : 'Delete'}
-                    aria-label=${this._deletingFiles.has(file.path) ? 'Deleting print' : 'Delete print'}
+                    title=${this._deletingFiles.has(file.path) ? 'Excluindo' : 'Excluir'}
+                    aria-label=${this._deletingFiles.has(file.path) ? 'Excluindo impressão' : 'Excluir impressão'}
                     @click=${() => this.#deleteFile(file)}
                     ?disabled=${this._deletingFiles.has(file.path)}>
                     <ha-icon icon="mdi:delete"></ha-icon>
@@ -628,7 +628,7 @@ export class PrintHistoryPopup extends LitElement {
                     @click=${() => this.#showPrintDialog(file)}
                     ?disabled=${this.controlBlocked}>
                   <ha-icon icon="mdi:printer-3d"></ha-icon>
-                  Print Again
+                  Imprimir novamente
                 </button>
               </div>
             </div>
@@ -641,7 +641,7 @@ export class PrintHistoryPopup extends LitElement {
       <div class="print-history-controls">
         <div class="print-history-filters">
           <select class="printer-filter" @change=${(e) => { this._selectedPrinter = e.target.value; this._refreshTimelapseFiles(); }}>
-            <option value="all">All Printers</option>
+            <option value="all">Todas as impressoras</option>
             ${this._printerOptions.map(printer => html`
               <option value="${printer.serial}" ?selected=${this._selectedPrinter === printer.serial}>
                 ${printer.name}
@@ -656,16 +656,16 @@ export class PrintHistoryPopup extends LitElement {
             type="button"
             @click=${() => this.#requestCacheClear("timelapse")}
             ?disabled=${this._clearingCache}>
-            Clear Cache
+            Limpar cache
           </button>
         </div>
       </div>
       ${this._timelapseError ? html`<div class="print-history-error">${this._timelapseError}</div>` : nothing}
-      ${this._timelapseLoading ? html`<div class="print-history-loading">Loading timelapse videos...</div>` :
+      ${this._timelapseLoading ? html`<div class="print-history-loading">Carregando vídeos de timelapse...</div>` :
         this._timelapseFiles.length === 0 ? html`
           <div class="print-history-empty">
             <div class="print-history-empty-icon">🎬</div>
-            <div>No timelapse videos found</div>
+            <div>Nenhum vídeo de timelapse encontrado</div>
           </div>
         ` : html`
           <div class="print-history-grid timelapse-grid">
@@ -691,7 +691,7 @@ export class PrintHistoryPopup extends LitElement {
                       : isOpen
                         ? this._openTimelapseVideoUrl
                           ? html`<video controls width="100%" src="${this._openTimelapseVideoUrl}" style="border-radius:8px;max-width:100%;max-height:210px;background:#000;"></video>`
-                          : html`<div class="print-history-loading">Loading video...</div>`
+                          : html`<div class="print-history-loading">Carregando vídeo...</div>`
                         : html`
                             ${(() => {
                               const cacheKey = file.thumbnail_path ?? "";
@@ -708,16 +708,16 @@ export class PrintHistoryPopup extends LitElement {
                     <button
                       class="timelapse-download-btn"
                       type="button"
-                      title="Download video"
-                      aria-label="Download video"
+                      title="Baixar vídeo"
+                      aria-label="Baixar vídeo"
                       @click=${() => this.#downloadTimelapse(file)}>
                       <ha-icon icon="mdi:download"></ha-icon>
                     </button>
                     <button
                       class="print-history-delete-btn"
                       type="button"
-                      title=${this._deletingFiles.has(file.path) ? 'Deleting' : 'Delete timelapse'}
-                      aria-label=${this._deletingFiles.has(file.path) ? 'Deleting timelapse' : 'Delete timelapse'}
+                      title=${this._deletingFiles.has(file.path) ? 'Excluindo' : 'Excluir timelapse'}
+                      aria-label=${this._deletingFiles.has(file.path) ? 'Excluindo timelapse' : 'Excluir timelapse'}
                       ?disabled=${this._deletingFiles.has(file.path)}
                       @click=${() => this.#deleteFile(file)}>
                       <ha-icon icon="mdi:delete"></ha-icon>
@@ -738,14 +738,14 @@ export class PrintHistoryPopup extends LitElement {
     return html`
       ${this._pendingCacheClear ? html`
         <confirmation-prompt
-          .title=${"Warning"}
+          .title=${"Aviso"}
           .body=${this._pendingCacheClear === "timelapse"
-            ? html`This will permanently delete all cached timelapse videos. Continue?`
+            ? html`Isso excluirá permanentemente todos os vídeos de timelapse em cache. Continuar?`
             : this._pendingCacheClear === "prints"
-              ? html`This will permanently delete all cached print models. Continue?`
-              : html`This will permanently delete all cached files. Continue?`}
-          .primaryActionText=${"Clear Cache"}
-          .secondaryActionText=${"Cancel"}
+              ? html`Isso excluirá permanentemente todos os modelos de impressão em cache. Continuar?`
+              : html`Isso excluirá permanentemente todos os arquivos em cache. Continuar?`}
+          .primaryActionText=${"Limpar cache"}
+          .secondaryActionText=${"Cancelar"}
           .primaryAction=${this.#confirmCacheClear.bind(this)}
           .secondaryAction=${this.#dismissCacheClear.bind(this)}
           .onClose=${this.#dismissCacheClear.bind(this)}>

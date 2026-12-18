@@ -12,8 +12,8 @@ import { showInfoBarContext } from "../../utils/context";
 
 registerCustomCard({
   type: SPOOL_CARD_NAME,
-  name: "Bambu Lab Spool Card",
-  description: "Card for Spool",
+  name: "Bambu Lab - Cartão de carretel",
+  description: "Cartão de um carretel",
 });
 
 @customElement(SPOOL_CARD_NAME)
@@ -30,6 +30,9 @@ export class SpoolCard extends LitElement {
   @property() public _labelMode: "type" | "name" | "none" = "none";
   @property() public _spoolAnimReflection;
   @property() public _spoolAnimWiggle;
+  @property() public _showSlotNumber = true;
+  // The tray the spool shown is in; unset for the external spool
+  @property() public _slotNumber?: number;
 
   @provide({ context: hassContext })
   @state()
@@ -73,6 +76,7 @@ export class SpoolCard extends LitElement {
         : "none";
     this._spoolAnimReflection = (config.spool_anim_reflection == undefined) ? true : config.spool_anim_reflection;
     this._spoolAnimWiggle = (config.spool_anim_wiggle == undefined) ? true : config.spool_anim_wiggle;
+    this._showSlotNumber = config.show_slot_number !== false;
 
     this._showInfoBar["title"] = config.subtitle === "" ? nothing : config.subtitle;
     this._showInfoBar["active"] = config.show_info_bar ? true : false;
@@ -98,6 +102,7 @@ export class SpoolCard extends LitElement {
                 .type_display_mode=${this._labelMode === "type" ? "type" : "name"}
                 .spool_anim_reflection=${this._spoolAnimReflection}
                 .spool_anim_wiggle=${this._spoolAnimWiggle}
+                .slot_number=${this._showSlotNumber ? this._slotNumber : undefined}
               ></ha-bambulab-spool>
             </div>
           </div>
@@ -117,12 +122,15 @@ export class SpoolCard extends LitElement {
       ]);
     if (entities['external_spool']?.entity_id) {
       this._spoolEntityId = entities['external_spool'].entity_id;
+      this._slotNumber = undefined;
     } else {
       const tray_id = `tray_${this._tray}`;
       if (entities[tray_id]?.entity_id) {
         this._spoolEntityId = entities[tray_id].entity_id;
+        this._slotNumber = Number(this._tray);
       } else if (entities['tray_1']?.entity_id) {
         this._spoolEntityId = entities['tray_1'].entity_id;
+        this._slotNumber = 1;
       }
     }
   }

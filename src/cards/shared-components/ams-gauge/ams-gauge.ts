@@ -55,7 +55,7 @@ export class AmsGauges extends LitElement {
       class="gauge ${slot.active ? "active" : ""}"
       type="button"
       data-tray-entity=${entityId || nothing}
-      aria-label=${`Tray ${number}: ${label || percent}`}
+      aria-label=${`Bandeja ${number}: ${label || percent}`}
       ?disabled=${!entityId}
     >
       <span class="gauge-visual">

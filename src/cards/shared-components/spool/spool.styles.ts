@@ -199,6 +199,27 @@ export default css`
     min-height: var(--ha-bambulab-spool-min-height, calc(112px - 7px));
   }
 
+  /* The tray number, in a corner of the holder. A dark translucent chip with white text reads
+     the same on light and dark themes, like the remaining percentage chip. */
+  .slot-number {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    z-index: 4;
+    min-width: 1.4em;
+    box-sizing: border-box;
+    padding: 0.1em 0.4em;
+    border-radius: 0.5em;
+    background: #000000a6;
+    color: white;
+    font-size: small;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
   .ha-bambulab-spool-card-holder.active {
     border-color: var(--primary-color);
   }

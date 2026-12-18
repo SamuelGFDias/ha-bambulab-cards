@@ -16,6 +16,7 @@ export class VectorAmsCard extends LitElement {
   @property() public spoolAnimReflection;
   @property() public spoolAnimWiggle;
   @property() public showRemaining = true;
+  @property({ type: Boolean }) public showSlotNumber = true;
   @property() public customRemaining: { [entity_id: string]: string } = {};
 
   @consume({ context: entitiesContext, subscribe: true })
@@ -56,6 +57,8 @@ export class VectorAmsCard extends LitElement {
                 .spoolAnimReflection=${this.spoolAnimReflection}
                 .spoolAnimWiggle=${this.spoolAnimWiggle}
                 .showRemaining=${this.showRemaining}
+                .slotNumbers=${this._entities.slotNumbers}
+                .showSlotNumber=${this.showSlotNumber}
               ></ha-bambulab-vector-ams>
             </div>
           </div>
@@ -83,6 +86,8 @@ export class VectorAmsCard extends LitElement {
               .spoolAnimReflection=${this.spoolAnimReflection}
               .spoolAnimWiggle=${this.spoolAnimWiggle}
               .showRemaining=${this.showRemaining}
+              .slotNumbers=${this._entities?.slotNumbers ?? {}}
+              .showSlotNumber=${this.showSlotNumber}
             ></ha-bambulab-ams-spools>
           </div>
         </div>

@@ -49,15 +49,15 @@ export class AmsCardEditor extends LitElement {
             flatten: true,
             column_min_width: "100%",
             schema: [
-              { name: "subtitle", label: "Title", selector: { text: {} } },
+              { name: "subtitle", label: "Título", selector: { text: {} } },
               ...(dualNozzle
-                ? [{ name: "show_nozzle", label: "Show nozzle", selector: { boolean: true } }]
+                ? [{ name: "show_nozzle", label: "Mostrar bico", selector: { boolean: true } }]
                 : []),
               ...(ams3h3pTrays
                 ? []
                 : [
-                    { name: "show_temperature", label: "Show temperature", selector: { boolean: true } },
-                    { name: "show_humidity", label: "Show humidity", selector: { boolean: true } },
+                    { name: "show_temperature", label: "Mostrar temperatura", selector: { boolean: true } },
+                    { name: "show_humidity", label: "Mostrar umidade", selector: { boolean: true } },
                   ]),
             ],
           },
@@ -69,7 +69,7 @@ export class AmsCardEditor extends LitElement {
                   : [
                       {
                         name: "show_humidity_percentage",
-                        label: "Show Humidity as Percentage",
+                        label: "Mostrar umidade em porcentagem",
                         selector: { boolean: {} },
                         default: true,
                       },
@@ -78,38 +78,44 @@ export class AmsCardEditor extends LitElement {
             : []),
           {
             name: "show_remaining",
-            label: "Show remaining percentage",
+            label: "Mostrar porcentagem restante",
             selector: { boolean: true },
           },
           {
+            name: "show_slot_number",
+            label: "Mostrar número do slot",
+            selector: { boolean: true },
+            default: true,
+          },
+          {
             name: "show_empty_label",
-            label: "Show label on empty slots",
+            label: "Mostrar rótulo em slots vazios",
             selector: { boolean: true },
             default: false,
           },
           {
             name: "spool_label",
-            label: "Spool label",
+            label: "Rótulo do carretel",
             selector: {
               select: {
                 mode: "list",
                 options: [
-                  { label: "Off", value: "none" },
-                  { label: "Filament type", value: "type" },
-                  { label: "Filament name", value: "name" },
+                  { label: "Desligado", value: "none" },
+                  { label: "Tipo de filamento", value: "type" },
+                  { label: "Nome do filamento", value: "name" },
                 ],
               },
             },
           },
           {
             name: "spool_anim_reflection",
-            label: "Active spool animation: Light Reflection",
+            label: "Animação do carretel ativo: reflexo de luz",
             selector: { boolean: true },
             default: true,
           },
           {
             name: "spool_anim_wiggle",
-            label: "Active spool animation: Wiggle",
+            label: "Animação do carretel ativo: balanço",
             selector: { boolean: true },
             default: false,
           },
@@ -118,23 +124,23 @@ export class AmsCardEditor extends LitElement {
       {
         name: "custom_entities",
         type: "expandable",
-        title: "Custom entities",
+        title: "Entidades personalizadas",
         expanded: false,
         flatten: true,
         schema: [
           {
             name: "custom_humidity",
-            label: "Custom Humidity Sensor in Info Bar",
+            label: "Sensor de umidade personalizado na barra de informações",
             selector: { entity: { domain: "sensor" } },
           },
           {
             name: "custom_temperature",
-            label: "Custom Temperature Sensor in Info Bar",
+            label: "Sensor de temperatura personalizado na barra de informações",
             selector: { entity: { domain: "sensor" } },
           },
           ...Array.from({ length: ams3h3pTrays ?? 4 }, (_, i) => i + 1).map((n) => ({
             name: `custom_remaining_${n}`,
-            label: `Custom Remaining Sensor (Tray ${n})`,
+            label: `Sensor de restante personalizado (bandeja ${n})`,
             selector: { entity: { domain: "sensor" } },
           })),
         ],
@@ -171,6 +177,7 @@ export class AmsCardEditor extends LitElement {
             show_temperature: show.temperature,
             show_humidity: show.humidity,
             show_remaining: this._config?.show_remaining !== false,
+            show_slot_number: this._config?.show_slot_number !== false,
             show_empty_label: this._config?.show_empty_label === true,
             spool_label: spoolLabel,
           }}

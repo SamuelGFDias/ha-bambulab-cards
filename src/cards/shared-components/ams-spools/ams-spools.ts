@@ -17,6 +17,9 @@ export class AmsSpools extends LitElement {
   @property({ type: Boolean }) public spoolAnimReflection = true;
   @property({ type: Boolean }) public spoolAnimWiggle = true;
   @property({ type: Boolean }) public showRemaining = true;
+  // Tray number of each spool by entity id, shown on the spool while showSlotNumber is on
+  @property({ attribute: false }) public slotNumbers: { [entity_id: string]: number } = {};
+  @property({ type: Boolean }) public showSlotNumber = false;
   @property({ type: Boolean }) public hideControls = false;
   // A lone spool (AMS HT) fills the width, as in its own card; otherwise it takes a slot's width
   @property({ type: Boolean }) public fullWidthSingle = true;
@@ -47,6 +50,7 @@ export class AmsSpools extends LitElement {
               .spool_anim_reflection=${this.spoolAnimReflection}
               .spool_anim_wiggle=${this.spoolAnimWiggle}
               .show_remaining=${this.showRemaining}
+              .slot_number=${this.showSlotNumber ? this.slotNumbers?.[entityId] : undefined}
               .hideControls=${this.hideControls}
             ></ha-bambulab-spool>
           `

@@ -50,7 +50,7 @@ export function getSpoolLocations(hass: any): Map<string, SpoolLocation[]> {
     if (printer === device && !device.via_device_id) continue;
     const location = {
       printerId: printer.id,
-      printerName: printer.name_by_user || printer.name || "Printer",
+      printerName: printer.name_by_user || printer.name || "Impressora",
       deviceName: device.name_by_user || device.name || "AMS",
       slot: state.attributes.slot,
     };
@@ -65,7 +65,7 @@ export function spoolLocations(spool: InventorySpool, locations: Map<string, Spo
     const slot = spool.slotId == null || spool.slotId === "" ? undefined : Number(spool.slotId);
     return [{
       printerId: spool.devId || spool.deviceName || "__unknown_printer__",
-      printerName: spool.deviceName || "Unknown printer",
+      printerName: spool.deviceName || "Impressora desconhecida",
       deviceName: spool.amsSn || spool.amsId != null ? "AMS" : "",
       slot: slot !== undefined && Number.isInteger(slot) && slot >= 0 ? slot + 1 : undefined,
     }];

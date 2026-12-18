@@ -20,6 +20,8 @@ export class VectorAms extends LitElement {
   @property() public spoolAnimReflection;
   @property() public spoolAnimWiggle;
   @property() public showRemaining = true;
+  @property({ attribute: false }) public slotNumbers: { [entity_id: string]: number } = {};
+  @property({ type: Boolean }) public showSlotNumber = false;
   @property() public hideControls: boolean = false;
   @property() public customRemaining: { [entity_id: string]: string } = {};
 
@@ -41,6 +43,7 @@ export class VectorAms extends LitElement {
         .spool_anim_reflection=${this.spoolAnimReflection}
         .spool_anim_wiggle=${this.spoolAnimWiggle}
         .show_remaining=${this.showRemaining}
+        .slot_number=${this.showSlotNumber ? this.slotNumbers?.[spool.entity_id] : undefined}
         .hideControls=${this.hideControls}
       ></ha-bambulab-spool>
     `;
@@ -59,14 +62,14 @@ export class VectorAms extends LitElement {
           ${hasTemperature
             ? html`<span
                 class="ams3p-zone-reading"
-                title="Zone ${zone.zone} temperature"
+                title="Zona ${zone.zone} temperatura"
                 @click=${() => helpers.showEntityMoreInfo(this, zone.temperature!)}
               ><span>${this.hass.formatEntityState(temperature).replace(/\s/g, "")}</span></span>`
             : nothing}
           ${hasHumidity
             ? html`<span
                 class="ams3p-zone-reading"
-                title="Zone ${zone.zone} humidity"
+                title="Zona ${zone.zone} umidade"
                 @click=${() => helpers.showEntityMoreInfo(this, zone.humidity!)}
               ><span>${this.hass.formatEntityState(humidity)}</span></span>`
             : nothing}
@@ -113,10 +116,10 @@ export class VectorAms extends LitElement {
       </div>
       <div class="dry-box-readings">
         ${drying
-          ? html`<span class="drying-label">Drying</span>${this.#renderDryBoxReading(zone.dryingTime, "Drying time left")}`
+          ? html`<span class="drying-label">Secando</span>${this.#renderDryBoxReading(zone.dryingTime, "Tempo restante de secagem")}`
           : nothing}
-        ${this.#renderDryBoxReading(zone.temperature, "Dry box temperature", true)}
-        ${this.#renderDryBoxReading(zone.humidity, "Dry box humidity")}
+        ${this.#renderDryBoxReading(zone.temperature, "Temperatura da caixa de secagem", true)}
+        ${this.#renderDryBoxReading(zone.humidity, "Umidade da caixa de secagem")}
       </div>
     `;
   }

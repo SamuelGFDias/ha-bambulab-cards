@@ -49,7 +49,7 @@ describe("AMS 3H / 3P filament labels", () => {
         expect(slot.getAttribute("data-entity")).toBe(`sensor.${AMS}_tray_2`);
         expect(drawn(slot).filter((text) => /unkno|\?/i.test(text || ""))).toEqual(["?"]);
         // The tooltip still says what the question mark means
-        expect(slot.querySelector("title")?.textContent).toContain("Unknown material");
+        expect(slot.querySelector("title")?.textContent).toContain("Material desconhecido");
         document.body.replaceChildren();
       }
     });
@@ -61,7 +61,7 @@ describe("AMS 3H / 3P filament labels", () => {
     it(`still labels an empty slot when asked to (${style})`, async () => {
       const empty = { empty: true, name: "Empty", type: "Empty", color: "#00000000" };
       const texts = drawn(await slotTwo(empty, { show_empty_label: true }, gauge));
-      expect(texts).toContain("Empty");
+      expect(texts).toContain("Vazio");
       expect(texts).not.toContain("Empty slot");
     });
   }

@@ -378,7 +378,7 @@ export class PrintSettingsPopup extends LitElement {
       console.log('ensure_cache_file response:', ensureResp.status, ensureRespJson);
       if (!ensureResp.ok) {
         const detail = ensureRespJson?.detail ?? JSON.stringify(ensureRespJson);
-        this._error = `Failed to upload file: ${detail}`;
+        this._error = `Falha ao enviar o arquivo: ${detail}`;
         this.requestUpdate();
         return;
       } else if (ensureRespJson.status === 'use_legacy_path') {
@@ -535,7 +535,7 @@ export class PrintSettingsPopup extends LitElement {
                      this._closeDropdown();
                    }}>
                 <span style="display:inline-block;width:1em;height:1em;background:${amsFil.color};border-radius:50%;vertical-align:middle;margin-right:4px;"></span>
-                AMS ${amsFil.amsIndex + 1}, Tray ${amsFil.trayIndex + 1}
+                AMS ${amsFil.amsIndex + 1}, Bandeja ${amsFil.trayIndex + 1}
                 - ${amsFil.type || ''} ${amsFil.name || ''}
               </div>
             `)}
@@ -555,7 +555,7 @@ export class PrintSettingsPopup extends LitElement {
         return html`
           <div class="print-settings-group filament-mapping-row">
             <label>
-              ${filament.id ? `Filament ${filament.id}` : ''}:
+              ${filament.id ? `Filamento ${filament.id}` : ''}:
               <span style="display:inline-block;width:1em;height:1em;background:${filament.color || '#ccc'};border-radius:50%;vertical-align:middle;margin-right:4px;"></span>
               ${filament.type || ''} ${filament.name || ''}
             </label>
@@ -564,7 +564,7 @@ export class PrintSettingsPopup extends LitElement {
                 <span class="dropdown-label-content">
                   <span style="display:inline-block;width:1em;height:1em;background:${selected.color};border-radius:50%;vertical-align:middle;"></span>
                   <span class="dropdown-label-text">
-                    AMS ${selected.amsIndex + 1}, Tray ${selected.trayIndex + 1} - ${selected.type || ''} ${selected.name || ''}
+                    AMS ${selected.amsIndex + 1}, Bandeja ${selected.trayIndex + 1} - ${selected.type || ''} ${selected.name || ''}
                   </span>
                 </span>
                 <span class="dropdown-arrow">▼</span>
@@ -589,7 +589,7 @@ export class PrintSettingsPopup extends LitElement {
       <div class="print-settings-overlay" @click=${this._hidePrintDialog}>
         <div class="print-settings-popup" @click=${(e) => e.stopPropagation()}>
           <div class="print-settings-header">
-            <div class="print-settings-title">Print Settings</div>
+            <div class="print-settings-title">Configurações de impressão</div>
             <button class="print-settings-close" @click=${this._hidePrintDialog}>
               <ha-icon icon="mdi:close"></ha-icon>
             </button>
@@ -604,8 +604,8 @@ export class PrintSettingsPopup extends LitElement {
               />
             </div>
             <div class="print-settings-file">
-              <strong>File:</strong> ${this.selected_file?.filename}
-              ${this.selected_file?.printer_name ? html`<br><small>Printer: ${this.selected_file.printer_name}</small>` : nothing}
+              <strong>Arquivo:</strong> ${this.selected_file?.filename}
+              ${this.selected_file?.printer_name ? html`<br><small>Impressora: ${this.selected_file.printer_name}</small>` : nothing}
               ${(() => {
                 // UX warning for incompatible or not-exact-match printer model
                 if (this.selected_file) {
@@ -616,11 +616,11 @@ export class PrintSettingsPopup extends LitElement {
                   const normCurrent = (currentModel || '').trim().toUpperCase();
                   if (fileModel && currentModel) {
                     if (!helpers.areModelsCompatible(fileModel, currentModel)) {
-                      return html`<div style="color: var(--error-color, #f44336); margin-top: 8px; font-weight: bold;">This print is incompatible with the selected printer model (${fileModel} vs ${currentModel}).</div>`;
+                      return html`<div style="color: var(--error-color, #f44336); margin-top: 8px; font-weight: bold;">Esta impressão é incompatível com o modelo de impressora selecionado (${fileModel} vs ${currentModel}).</div>`;
                     } else if (
                       eqSet.includes(normFile) && eqSet.includes(normCurrent) && normFile !== normCurrent
                     ) {
-                      return html`<div style="color: #ff6f00; margin-top: 8px; font-weight: normal;">Warning: The file was created for a different printer model (${fileModel} vs ${currentModel}). Printing is allowed, but compatibility is not guaranteed.</div>`;
+                      return html`<div style="color: #ff6f00; margin-top: 8px; font-weight: normal;">Aviso: o arquivo foi criado para outro modelo de impressora (${fileModel} vs ${currentModel}). A impressão é permitida, mas a compatibilidade não é garantida.</div>`;
                     }
                   }
                 }
@@ -630,7 +630,7 @@ export class PrintSettingsPopup extends LitElement {
             
             <div class="print-settings-group">
               <label class="print-settings-label">
-                <span>Plate Number:</span>
+                <span>Número da placa:</span>
                 <input type="number" 
                       min="1" 
                       max="4" 
@@ -653,7 +653,7 @@ export class PrintSettingsPopup extends LitElement {
                 <input type="checkbox" 
                       ?checked=${this._printSettings.bed_leveling}
                       @change=${(e) => this._updatePrintSetting('bed_leveling', e.target.checked)}>
-                <span>Bed Leveling</span>
+                <span>Nivelamento da mesa</span>
               </label>
             </div>
 
@@ -662,7 +662,7 @@ export class PrintSettingsPopup extends LitElement {
                 <input type="checkbox" 
                       ?checked=${this._printSettings.flow_cali}
                       @change=${(e) => this._updatePrintSetting('flow_cali', e.target.checked)}>
-                <span>Flow Calibration</span>
+                <span>Calibração de fluxo</span>
               </label>
             </div>
 
@@ -672,11 +672,11 @@ export class PrintSettingsPopup extends LitElement {
                       ?checked=${this._printSettings.use_ams}
                       ?disabled=${!this._amsAvailable}
                       @change=${(e) => this._updatePrintSetting('use_ams', e.target.checked)}>
-                <span>Use AMS</span>
+                <span>Usar AMS</span>
               </label>
             </div>
 
-            ${this._sliceInfoLoading ? html`<div>Loading filament info...</div>` : nothing}
+            ${this._sliceInfoLoading ? html`<div>Carregando informações do filamento...</div>` : nothing}
             ${this._sliceInfoError ? html`<div style="color:red;">${this._sliceInfoError}</div>` : nothing}
             ${this._printSettings.use_ams && this._sliceInfo && this._sliceInfo.length > 0 ? html`
               <div class="print-settings-group">
@@ -691,9 +691,9 @@ export class PrintSettingsPopup extends LitElement {
                     <ul>
                       ${this.getExternalSpoolFilaments().map(fil => html`
                         <li>
-                          External Spool ${fil.extIndex + 1}: 
+                          Carretel externo ${fil.extIndex + 1}: 
                           <span style="display:inline-block;width:1em;height:1em;background:${fil.color};border-radius:50%;vertical-align:middle;margin-right:4px;"></span>
-                          ${fil.type || ''} ${fil.name || ''} (${fil.filament_id ?? 'N/A'})
+                          ${fil.type || ''} ${fil.name || ''} (${fil.filament_id ?? 'N/D'})
                         </li>
                       `)}
                     </ul>
@@ -705,7 +705,7 @@ export class PrintSettingsPopup extends LitElement {
 
           <div class="print-settings-actions">
             <button class="print-settings-btn secondary" @click=${this._hidePrintDialog}>
-              Cancel
+              Cancelar
             </button>
             <button class="print-settings-btn primary" 
                     @click=${this._startPrint}
@@ -719,11 +719,11 @@ export class PrintSettingsPopup extends LitElement {
                       }
                       return false;
                     })()}>
-              ${this._uploadingFile ? `Uploading file... ${this._uploadProgress}%` : (this._printLoading ? 'Starting Print...' : 'Start Print')}
+              ${this._uploadingFile ? `Enviando arquivo... ${this._uploadProgress}%` : (this._printLoading ? 'Iniciando impressão...' : 'Iniciar impressão')}
             </button>
           </div>
         </div>
       </div>
     `
   }
-}
+}

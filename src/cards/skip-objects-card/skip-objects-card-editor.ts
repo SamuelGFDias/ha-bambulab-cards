@@ -12,22 +12,22 @@ const filterCombinations = PRINTER_MODELS.map((model) => ({
 const SCHEMA = [
   {
     name: "printer",
-    label: "Printer",
+    label: "Impressora",
     selector: { device: { filter: filterCombinations } },
   },
   {
     name: "name",
-    label: `Name (default: ${DEFAULT_NAME})`,
+    label: `Nome (padrão: ${DEFAULT_NAME})`,
     selector: { text: {} },
   },
   {
     name: "icon",
-    label: `Icon (default: ${DEFAULT_ICON})`,
+    label: `Ícone (padrão: ${DEFAULT_ICON})`,
     selector: { icon: {} },
   },
   {
     name: "show_name",
-    label: "Show name",
+    label: "Mostrar nome",
     selector: { boolean: {} },
   },
 ];

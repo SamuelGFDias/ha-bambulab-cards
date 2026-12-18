@@ -167,7 +167,7 @@ export function renderSvg(o: RenderOpts): string {
 
   let svg =
     `<svg class="art${geo.lcd ? " ht" : ""}" viewBox="${vbx} ${vby} ${vbw} ${vbh}" preserveAspectRatio="xMidYMid meet"` +
-    ` xmlns="${SVG_NS}" aria-label="${esc(geo.name)} spool status">`;
+    ` xmlns="${SVG_NS}" aria-label="${esc(geo.name)} status dos carretéis">`;
 
   svg += "<defs>";
   svg +=

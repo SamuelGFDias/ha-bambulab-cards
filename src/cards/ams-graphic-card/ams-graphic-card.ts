@@ -27,9 +27,9 @@ import {
 
 registerCustomCard({
   type: AMS_GRAPHIC_CARD_NAME,
-  name: "Bambu Lab AMS Graphic Card",
+  name: "Bambu Lab - Cartão gráfico do AMS",
   description:
-    "Spool status for AMS / AMS 2 PRO / AMS HT / AMS-3H / AMS-3P with graphic spool rendering (fill level, glass overlay, labels)",
+    "Status dos carretéis do AMS / AMS 2 PRO / AMS HT / AMS-3H / AMS-3P com desenho gráfico (nível, vidro, rótulos)",
 });
 
 const ICON_TEMP =
@@ -62,7 +62,7 @@ export class AmsGraphicCard extends LitElement {
 
   public setConfig(config: any): void {
     if (!config) {
-      throw new Error("Invalid configuration");
+      throw new Error("Configuração inválida");
     }
     const trays = Array.isArray(config.trays)
       ? config.trays.slice(0, 4)
@@ -277,7 +277,7 @@ export class AmsGraphicCard extends LitElement {
       class="chip heater"
       role="button"
       tabindex="0"
-      title="AMS heater: ${status.label}"
+      title="Aquecedor do AMS: ${status.label}"
       @click=${open}
       @keydown=${(ev: KeyboardEvent) => {
         if (ev.key === "Enter" || ev.key === " ") {
@@ -312,7 +312,7 @@ export class AmsGraphicCard extends LitElement {
     }
     if (!r.trays.length) {
       return html`<ha-card>
-        <div class="notice">Select an AMS in the card editor.</div>
+        <div class="notice">Selecione um AMS no editor do cartão.</div>
       </ha-card>`;
     }
 

@@ -88,7 +88,7 @@ export class PandaAccessories extends LitElement {
       ${this.#chip({
         icon: "mdi:heat-wave",
         text: this.#formatted(entities.panda_breath_chamber_temperature),
-        title: "Panda Breath chamber heater",
+        title: "Panda Breath: aquecedor da câmara",
         entity: entities.panda_breath_power,
         active: this.#state(entities.panda_breath_power) === "on",
         activeClass: "heating",
@@ -97,7 +97,7 @@ export class PandaAccessories extends LitElement {
         ? this.#chip({
             icon: "mdi:hair-dryer",
             text: this.#formatted(entities.panda_breath_drying_remaining_time),
-            title: "Panda Breath filament drying",
+            title: "Panda Breath: secagem de filamento",
             entity: entities.panda_breath_drying,
             active: true,
             activeClass: "heating",
@@ -111,7 +111,7 @@ export class PandaAccessories extends LitElement {
     return this.#chip({
       icon: "mdi:power-plug",
       text: this.#formatted(entities.panda_pwr_power),
-      title: "Panda PWR power output",
+      title: "Panda PWR: saída de energia",
       entity: entities.panda_pwr_power_output,
       active: this.#state(entities.panda_pwr_power_output) === "on",
       activeClass: "powered",
@@ -123,7 +123,7 @@ export class PandaAccessories extends LitElement {
     const on = this.#state(light) === "on";
     return this.#chip({
       icon: on ? "mdi:lightbulb-on-outline" : "mdi:lightbulb-outline",
-      title: "Panda Status idle light",
+      title: "Panda Status: luz de repouso",
       entity: light,
       active: on,
       activeClass: "lit",

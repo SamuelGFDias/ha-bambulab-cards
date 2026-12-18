@@ -11,8 +11,8 @@ import gaugeStyles from "./card.styles";
 
 registerCustomCard({
   type: AMS_GAUGE_CARD_NAME,
-  name: "Bambu Lab AMS Gauge Card",
-  description: "Circular spool gauges for AMS, AMS 2, AMS HT, AMS 3H, and AMS 3P",
+  name: "Bambu Lab - Cartão de medidores do AMS",
+  description: "Medidores circulares dos carretéis para AMS, AMS 2, AMS HT, AMS 3H e AMS 3P",
 });
 
 @customElement(AMS_GAUGE_CARD_NAME)
@@ -82,7 +82,7 @@ export class AmsGaugeCard extends AmsGraphicCard {
       </ha-card>`;
     }
     if (!resolved.trays.length) {
-      return html`<ha-card><div class="gauge-card-notice">Select an AMS in the card editor.</div></ha-card>`;
+      return html`<ha-card><div class="gauge-card-notice">Selecione um AMS no editor do cartão.</div></ha-card>`;
     }
 
     const trayCount = resolved.variantKey === "ht" ? 1 : 4;

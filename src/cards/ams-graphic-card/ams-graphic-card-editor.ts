@@ -46,14 +46,14 @@ export class AmsGraphicCardEditor extends LitElement {
       },
       {
         name: "subtitle",
-        label: "Title",
+        label: "Título",
         selector: { text: {} },
       },
       ...(dualNozzle
         ? [
             {
               name: "show_nozzle",
-              label: "Show nozzle",
+              label: "Mostrar bico",
               selector: { boolean: {} },
             },
           ]
@@ -63,30 +63,30 @@ export class AmsGraphicCardEditor extends LitElement {
         : [
             {
               name: "show_temperature",
-              label: "Show temperature",
+              label: "Mostrar temperatura",
               selector: { boolean: {} },
             },
             {
               name: "show_humidity",
-              label: "Show humidity",
+              label: "Mostrar umidade",
               selector: { boolean: {} },
             },
           ]),
       {
         name: "show_remaining",
-        label: "Show remaining percentage",
+        label: "Mostrar porcentagem restante",
         selector: { boolean: {} },
       },
       {
         name: "spool_label",
-        label: "Spool label",
+        label: "Rótulo do carretel",
         selector: {
           select: {
             mode: "list",
             options: [
-              { label: "Off", value: "none" },
-              { label: "Filament type", value: "type" },
-              { label: "Filament name", value: "name" },
+              { label: "Desligado", value: "none" },
+              { label: "Tipo de filamento", value: "type" },
+              { label: "Nome do filamento", value: "name" },
             ],
           },
         },
@@ -95,7 +95,7 @@ export class AmsGraphicCardEditor extends LitElement {
         ? [
             {
               name: "show_empty_label",
-              label: "Show label on empty slots",
+              label: "Mostrar rótulo em slots vazios",
               selector: { boolean: {} },
             },
           ]
@@ -104,7 +104,7 @@ export class AmsGraphicCardEditor extends LitElement {
         ? [
             {
               name: "show_empty_label",
-              label: "Show label on empty slots",
+              label: "Mostrar rótulo em slots vazios",
               selector: { boolean: {} },
             },
           ]
@@ -112,18 +112,18 @@ export class AmsGraphicCardEditor extends LitElement {
       {
         name: "custom_entities",
         type: "expandable",
-        title: "Custom entities",
+        title: "Entidades personalizadas",
         expanded: false,
         flatten: true,
         schema: [
           {
             name: "custom_temperature",
-            label: "Custom temperature sensor",
+            label: "Sensor de temperatura personalizado",
             selector: { entity: { domain: "sensor" } },
           },
           {
             name: "custom_humidity",
-            label: "Custom humidity sensor",
+            label: "Sensor de umidade personalizado",
             selector: { entity: { domain: "sensor" } },
           },
           ...(slotCount
@@ -132,7 +132,7 @@ export class AmsGraphicCardEditor extends LitElement {
                   ...[1, 2].map((zone) =>
                     ["temperature", "humidity"].map((key) => ({
                       name: `zone_${zone}_${key}_entity`,
-                      label: `${slotCount === 7 ? `Zone ${zone}` : zone === 1 ? "Right drying zone" : "Left chamber"}: ${key}`,
+                      label: `${slotCount === 7 ? `Zona ${zone}` : zone === 1 ? "Zona de secagem direita" : "Câmara esquerda"}: ${key === "temperature" ? "temperatura" : "umidade"}`,
                       selector: { entity: { domain: "sensor" } },
                     }))
                   )

@@ -194,7 +194,7 @@ export class AMSPopup extends LitElement {
       this.hass.states[this.entity_id].attributes.filament_id;
     if (!this.filamentData[this.tray_info_idx]) {
       const customFilament = {
-        name: `Custom: ${this.tray_info_idx}`,
+        name: `Personalizado: ${this.tray_info_idx}`,
         filament_vendor: "",
         filament_type: this.hass.states[this.entity_id].attributes.type,
         filament_density: 0,
@@ -330,12 +330,12 @@ export class AMSPopup extends LitElement {
         </ha-dialog-header>
         <div class="ha-bambulab-spool-modal-container">
           ${this.#populateFilamentInfo()}
-          <div class="div6 section-title">Nozzle Temperature</div>
-          <div class="div7 item-title">Minimum</div>
+          <div class="div6 section-title">Temperatura do bico</div>
+          <div class="div7 item-title">Mínima</div>
           <div class="div7 item-value">
             ${this.selectedFilament.nozzle_temperature_range_low}
           </div>
-          <div class="div9 item-title">Maximum</div>
+          <div class="div9 item-title">Máxima</div>
           <div class="div9 item-value ">
             ${this.selectedFilament.nozzle_temperature_range_high}
           </div>
@@ -347,16 +347,16 @@ export class AMSPopup extends LitElement {
   #populateFilamentInfo() {
     if (this.#areControlsShown()) {
       return html`
-        <div class="filament-title section-title">Filament Information</div>
-        <div class="filament-type item-title">Filament Type</div>
+        <div class="filament-title section-title">Informações do filamento</div>
+        <div class="filament-type item-title">Tipo de filamento</div>
         <select class="filament-type item-value truncate-select" @change="${this.#onFilamentTypeChange}">
           ${this.#generateFilamentTypeOptions()}
         </select>
-        <div class="filament-name item-title">Filament</div>
+        <div class="filament-name item-title">Filamento</div>
         <select class="filament-name item-value truncate-select" @change="${this.#onFilamentNameChange}">
           ${this.#generateFilamentNameOptions()}
         </select>
-        <div class="div4 item-title">Color</div>
+        <div class="div4 item-title">Cor</div>
         <div class="div4 item-value">
           <input
             type="color"
@@ -368,16 +368,16 @@ export class AMSPopup extends LitElement {
       `;
     } else {
       return html`
-        <div class="filament-title section-title">Filament Information</div>
-        <div class="filament-type item-title">Filament Type</div>
+        <div class="filament-title section-title">Informações do filamento</div>
+        <div class="filament-type item-title">Tipo de filamento</div>
         <div class="filament-type item-value">
           ${getTrayText(this.hass, this.entity_id, "type")}
         </div>
-        <div class="filament-name item-title">Filament</div>
+        <div class="filament-name item-title">Filamento</div>
         <div class="filament-name item-value">
           ${getTrayText(this.hass, this.entity_id, "name")}
         </div>
-        <div class="div4 item-title">Color</div>
+        <div class="div4 item-title">Cor</div>
         <div class="div4 item-value">
           <span
             style="background-color: ${this.hass.states[this.entity_id].attributes
@@ -397,7 +397,7 @@ export class AMSPopup extends LitElement {
       return html`
         <div class="action-buttons">
           <mwc-button id="close" class="action-button" @click=${this.#closePopup}>
-            Close
+            Fechar
           </mwc-button>
         </div>
       `;
@@ -408,10 +408,10 @@ export class AMSPopup extends LitElement {
       return html`
         <div class="action-buttons">
           <mwc-button id="confirm" class="action-button" @click=${this.#handleSet}>
-            Confirm
+            Confirmar
           </mwc-button>
           <mwc-button id="reset" class="action-button" @click=${this.#handleReset}>
-            Reset
+            Redefinir
           </mwc-button>
         </div>
       `;
@@ -435,12 +435,12 @@ export class AMSPopup extends LitElement {
           ?disabled=${!this.#isLoadButtonEnabled()}
         >
           ${this._loadState === "loading"
-            ? html`<ha-circular-progress active size="small"></ha-circular-progress>Loading`
+            ? html`<ha-circular-progress active size="small"></ha-circular-progress>Carregando`
             : this._loadState === "success"
-              ? html`<ha-icon icon="mdi:check" style="color: var(--success-color)"></ha-icon>Load`
+              ? html`<ha-icon icon="mdi:check" style="color: var(--success-color)"></ha-icon>Carregar`
               : this._loadState === "error"
-                ? html`<ha-icon icon="mdi:close" style="color: var(--error-color)"></ha-icon>Load`
-                : "Load"}
+                ? html`<ha-icon icon="mdi:close" style="color: var(--error-color)"></ha-icon>Carregar`
+                : "Carregar"}
         </mwc-button>
         <mwc-button
           id="unload"
@@ -449,13 +449,13 @@ export class AMSPopup extends LitElement {
           ?disabled=${!this.#isUnloadButtonEnabled()}
         >
           ${this._loadState === "unloading"
-            ? html`<ha-circular-progress active size="small"></ha-circular-progress>Unloading`
+            ? html`<ha-circular-progress active size="small"></ha-circular-progress>Descarregando`
             : this._loadState === "success"
-              ? html`<ha-icon icon="mdi:check" style="color: var(--success-color)"></ha-icon>Unload`
+              ? html`<ha-icon icon="mdi:check" style="color: var(--success-color)"></ha-icon>Descarregar`
               : this._loadState === "error"
                 ? html`<ha-icon icon="mdi:close" style="color: var(--error-color)"></ha-icon>
-                    Unload`
-                : "Unload"}
+                    Descarregar`
+                : "Descarregar"}
         </mwc-button>
       </div>
     `;

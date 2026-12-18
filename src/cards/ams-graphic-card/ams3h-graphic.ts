@@ -28,11 +28,11 @@ import {
 const A2P_MESSAGES = {
   dryingZone: {
     zh: "干燥区",
-    en: "Drying",
+    en: "Secagem",
   },
   emptySlot: {
     zh: "空槽",
-    en: "Empty",
+    en: "Vazio",
   },
   offline: {
     zh: "离线",
@@ -40,31 +40,31 @@ const A2P_MESSAGES = {
   },
   unknownMaterial: {
     zh: "未知材料",
-    en: "Unknown material",
+    en: "Material desconhecido",
   },
   unknownRemaining: {
     zh: "余量未知",
-    en: "Remaining unknown",
+    en: "Restante desconhecido",
   },
   inUse: {
     zh: " · 正在使用",
-    en: " · In use",
+    en: " · Em uso",
   },
   spoolStatus: {
     zh: " 料盘状态",
-    en: " spool status",
+    en: " status dos carretéis",
   },
   dryingStatus: {
     zh: "烘干中",
-    en: "Drying",
+    en: "Secando",
   },
   chamber: {
     zh: "料仓",
-    en: "Chamber",
+    en: "Câmara",
   },
   dryBox: {
     zh: "干燥箱",
-    en: "Dry box",
+    en: "Caixa de secagem",
   },
   slots: {
     zh: "槽位",
@@ -72,23 +72,23 @@ const A2P_MESSAGES = {
   },
   tool: {
     zh: "工具头",
-    en: "Tool",
+    en: "Ferramenta",
   },
   noFilament: {
     zh: "无耗材",
-    en: "no filament",
+    en: "sem filamento",
   },
   noTool: {
     zh: "无工具头",
-    en: "no tool",
+    en: "sem ferramenta",
   },
   mounted: {
     zh: "已装载",
-    en: "on the toolhead",
+    en: "no cabeçote",
   },
   docked: {
     zh: "已停靠",
-    en: "docked",
+    en: "acoplada",
   },
 };
 function a2pLanguage(hass) {

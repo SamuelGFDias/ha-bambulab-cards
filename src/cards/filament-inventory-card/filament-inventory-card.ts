@@ -8,8 +8,8 @@ import { getSpoolLocations, InventorySpool, normalizeFilamentColor, spoolLocatio
 
 registerCustomCard({
   type: FILAMENT_INVENTORY_CARD_NAME,
-  name: "Bambu Lab Filament Inventory Card",
-  description: "Browse and filter your filament inventory",
+  name: "Bambu Lab - Cartão de inventário de filamentos",
+  description: "Navegue e filtre o inventário de filamentos",
 });
 
 @customElement(FILAMENT_INVENTORY_CARD_NAME)
@@ -87,12 +87,12 @@ export class FilamentInventoryCard extends LitElement {
       if (request !== this._request) return;
       const response = result?.response;
       if (response?.error) throw new Error(response.error);
-      if (!Array.isArray(response?.hits)) throw new Error("Invalid inventory response");
+      if (!Array.isArray(response?.hits)) throw new Error("Resposta de inventário inválida");
       this._spools = response.hits.filter((hit) => hit && typeof hit === "object" && !Array.isArray(hit));
       this._error = "";
     } catch (error) {
       if (request !== this._request) return;
-      this._error = error instanceof Error ? error.message : "Unable to load filament inventory";
+      this._error = error instanceof Error ? error.message : "Não foi possível carregar o inventário de filamentos";
     } finally {
       if (request === this._request) this._loading = false;
     }
@@ -103,7 +103,7 @@ export class FilamentInventoryCard extends LitElement {
   }
 
   private _spoolName(spool: InventorySpool): string {
-    return [spool.filamentVendor, spool.filamentName || spool.filamentType].filter(Boolean).join(" ") || "Unnamed filament";
+    return [spool.filamentVendor, spool.filamentName || spool.filamentType].filter(Boolean).join(" ") || "Filamento sem nome";
   }
 
   private _renderSpool(spool: InventorySpool, locations: SpoolLocation[]) {
@@ -113,11 +113,11 @@ export class FilamentInventoryCard extends LitElement {
     const location = locations.map((item) => [item.printerName, item.deviceName, item.slot == null ? "" : item.slot].filter(Boolean).join(" · ")).join(", ");
     const meta = [spool.displayName, spool.filamentType, colorLabel, location, spool.note].filter(Boolean).join(" · ");
     return html`<div class="row">
-      <div class="swatch" style=${`background-color: ${color}`} aria-label=${`Color ${colorLabel || "unknown"}`}></div>
+      <div class="swatch" style=${`background-color: ${color}`} aria-label=${`Cor ${colorLabel || "desconhecida"}`}></div>
       <div class="name">${this._spoolName(spool)}</div>
       <div class="meta">${meta}</div>
-      <div class="remaining">${remaining === undefined ? "Unknown" : remaining}${total !== undefined ? html`<small>/${total}g</small>` : remaining !== undefined ? "g" : nothing}
-        ${remaining !== undefined && total !== undefined && total > 0 ? html`<div class="bar" role="progressbar" aria-label="Filament remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(Math.min(100, remaining / total * 100))}><div class="bar-fill" style=${`width: ${Math.min(100, remaining / total * 100)}%`}></div></div>` : nothing}
+      <div class="remaining">${remaining === undefined ? "Desconhecido" : remaining}${total !== undefined ? html`<small>/${total}g</small>` : remaining !== undefined ? "g" : nothing}
+        ${remaining !== undefined && total !== undefined && total > 0 ? html`<div class="bar" role="progressbar" aria-label="Filamento restante" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(Math.min(100, remaining / total * 100))}><div class="bar-fill" style=${`width: ${Math.min(100, remaining / total * 100)}%`}></div></div>` : nothing}
       </div>
     </div>`;
   }
@@ -141,29 +141,29 @@ export class FilamentInventoryCard extends LitElement {
       groups.set(key, [...(groups.get(key) || []), spool]);
     }
     return html`<ha-card>
-      <div class="header"><h2>Filament Inventory</h2><span class="count">${filtered.length} ${filtered.length === 1 ? "spool" : "spools"}</span></div>
+      <div class="header"><h2>Inventário de filamentos</h2><span class="count">${filtered.length} ${filtered.length === 1 ? "carretel" : "carretéis"}</span></div>
       <div class="toolbar">
-        <input type="search" aria-label="Search filament" placeholder="Search filament" .value=${this._search} @input=${(event) => { this._search = event.target.value; this._expanded = true; }}>
-        <select aria-label="Filter by printer" .value=${this._printer} @change=${(event) => { this._printer = event.target.value; this._expanded = true; }}>
-          <option value="">All locations</option><option value="__loaded__">In a printer</option>
+        <input type="search" aria-label="Buscar filamento" placeholder="Buscar filamento" .value=${this._search} @input=${(event) => { this._search = event.target.value; this._expanded = true; }}>
+        <select aria-label="Filtrar por impressora" .value=${this._printer} @change=${(event) => { this._printer = event.target.value; this._expanded = true; }}>
+          <option value="">Todos os locais</option><option value="__loaded__">Em uma impressora</option>
           ${[...printers].sort((first, second) => first[1].localeCompare(second[1])).map(([id, name]) => html`<option value=${id}>${name}</option>`)}
         </select>
-        <select aria-label="Filter by brand" .value=${this._brand} @change=${(event) => { this._brand = event.target.value; this._expanded = true; }}><option value="">All brands</option>${brands.map((brand) => html`<option value=${brand}>${brand}</option>`)}</select>
-        <select aria-label="Filter by material type" .value=${this._type} @change=${(event) => { this._type = event.target.value; this._expanded = true; }}><option value="">All materials</option>${types.map((type) => html`<option value=${type}>${type}</option>`)}</select>
-        <button class="action-button show-button" aria-expanded=${this._expanded} aria-controls="inventory-list" @click=${() => { this._expanded = true; if (this._error && !this._loading && this._config.inventory && this._hass) this._refresh(); }} ?disabled=${this._expanded}>Show</button>
-        ${this._expanded ? html`<button class="action-button collapse-button" title="Collapse inventory" aria-label="Collapse inventory" @click=${() => this._expanded = false}><ha-icon icon="mdi:chevron-up"></ha-icon></button>` : nothing}
+        <select aria-label="Filtrar por marca" .value=${this._brand} @change=${(event) => { this._brand = event.target.value; this._expanded = true; }}><option value="">Todas as marcas</option>${brands.map((brand) => html`<option value=${brand}>${brand}</option>`)}</select>
+        <select aria-label="Filtrar por tipo de material" .value=${this._type} @change=${(event) => { this._type = event.target.value; this._expanded = true; }}><option value="">Todos os materiais</option>${types.map((type) => html`<option value=${type}>${type}</option>`)}</select>
+        <button class="action-button show-button" aria-expanded=${this._expanded} aria-controls="inventory-list" @click=${() => { this._expanded = true; if (this._error && !this._loading && this._config.inventory && this._hass) this._refresh(); }} ?disabled=${this._expanded}>Mostrar</button>
+        ${this._expanded ? html`<button class="action-button collapse-button" title="Recolher inventário" aria-label="Recolher inventário" @click=${() => this._expanded = false}><ha-icon icon="mdi:chevron-up"></ha-icon></button>` : nothing}
       </div>
-      ${!this._config.inventory ? html`<div class="message">Select a filament inventory device in the card editor.</div>` : nothing}
+      ${!this._config.inventory ? html`<div class="message">Selecione um dispositivo de inventário de filamentos no editor do cartão.</div>` : nothing}
       ${this._error ? html`<div class="message error" role="alert">${this._error}</div>` : nothing}
-      ${this._expanded ? html`<div class="inventory-list" id="inventory-list" role="region" aria-label="Filament inventory" tabindex="0">
-      ${this._config.inventory && this._loading && !this._spools.length ? html`<div class="message">Loading inventory...</div>` : nothing}
-      ${this._config.inventory && !this._loading && !this._error && !filtered.length ? html`<div class="message">${this._spools.length ? "No filaments match the selected filters." : "No filaments in this inventory."}</div>` : nothing}
+      ${this._expanded ? html`<div class="inventory-list" id="inventory-list" role="region" aria-label="Inventário de filamentos" tabindex="0">
+      ${this._config.inventory && this._loading && !this._spools.length ? html`<div class="message">Carregando inventário...</div>` : nothing}
+      ${this._config.inventory && !this._loading && !this._error && !filtered.length ? html`<div class="message">${this._spools.length ? "Nenhum filamento corresponde aos filtros selecionados." : "Nenhum filamento neste inventário."}</div>` : nothing}
       ${[...groups].sort((first, second) => first[0].localeCompare(second[0])).map(([name, spools]) => {
         const collapsed = this._collapsed.has(name);
         const weights = spools.map((spool) => weight(spool.netWeight)).filter((value): value is number => value !== undefined);
         const total = weights.reduce((sum, value) => sum + value, 0);
         return html`<div class="group"><button class="group-heading" aria-expanded=${!collapsed} @click=${() => { const next = new Set(this._collapsed); collapsed ? next.delete(name) : next.add(name); this._collapsed = next; }}>
-          <ha-icon icon=${collapsed ? "mdi:chevron-right" : "mdi:chevron-down"}></ha-icon><span class="group-name">${name}</span><span class="group-meta">${spools.length} · ${weights.length ? `${total.toLocaleString()} g${weights.length < spools.length ? " + unknown" : ""}` : "Unknown weight"}</span>
+          <ha-icon icon=${collapsed ? "mdi:chevron-right" : "mdi:chevron-down"}></ha-icon><span class="group-name">${name}</span><span class="group-meta">${spools.length} · ${weights.length ? `${total.toLocaleString()} g${weights.length < spools.length ? " + desconhecido" : ""}` : "Peso desconhecido"}</span>
         </button>${collapsed ? nothing : spools.map((spool) => this._renderSpool(spool, spoolLocations(spool, locations)))}</div>`;
       })}
       </div>` : nothing}

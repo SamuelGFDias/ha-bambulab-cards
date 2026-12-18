@@ -15,8 +15,8 @@ import { styles } from "./error-card.styles";
 
 registerCustomCard({
   type: ERROR_CARD_NAME,
-  name: "Bambu Lab Error Card",
-  description: "Shows the printer's HMS and print errors with links to the Bambu Lab wiki",
+  name: "Bambu Lab - Cartão de erros",
+  description: "Mostra os erros HMS e de impressão da impressora, com links para a wiki da Bambu Lab",
 });
 
 interface ErrorCardConfig {
@@ -144,11 +144,11 @@ export class ErrorCard extends LitElement {
   private _renderBody() {
     const printerIds = this._config.printers ?? (this._config.printer ? [this._config.printer] : []);
     if (printerIds.length === 0) {
-      return html`<ha-alert alert-type="info">Select a printer in the card editor.</ha-alert>`;
+      return html`<ha-alert alert-type="info">Selecione uma impressora no editor do cartão.</ha-alert>`;
     }
     const printersWithErrors = this._printers.filter((printer) => printer.errors.length > 0);
     if (printersWithErrors.length === 0) {
-      return html`<ha-alert alert-type="success">No errors detected</ha-alert>`;
+      return html`<ha-alert alert-type="success">Nenhum erro detectado</ha-alert>`;
     }
     if (this._printers.length === 1) {
       return printersWithErrors[0].errors.map((error) => this._renderError(error));
@@ -171,7 +171,7 @@ export class ErrorCard extends LitElement {
               ${showCode ? html`<span class="code">${error.code}</span>` : nothing}
               ${error.wikiUrl
                 ? html`<a href=${error.wikiUrl} target="_blank" rel="noopener noreferrer"
-                    >View on Bambu Lab wiki</a
+                    >Ver na wiki da Bambu Lab</a
                   >`
                 : nothing}
             </div>`

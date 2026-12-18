@@ -12,9 +12,9 @@ export class ConfirmationPrompt extends LitElement {
 
   @property({ type: Object }) body!: TemplateResult;
   @property({ type: Object }) styles?: CSSResult;
-  @property({ type: String, attribute: true }) title: string = "Please Confirm";
-  @property({ type: String, attribute: true }) primaryActionText: string = "Confirm";
-  @property({ type: String, attribute: true }) secondaryActionText: string = "Cancel";
+  @property({ type: String, attribute: true }) title: string = "Confirme";
+  @property({ type: String, attribute: true }) primaryActionText: string = "Confirmar";
+  @property({ type: String, attribute: true }) secondaryActionText: string = "Cancelar";
   @property() primaryAction!: () => void;
   @property() secondaryAction!: () => void;
   @property() onClose!: () => void;

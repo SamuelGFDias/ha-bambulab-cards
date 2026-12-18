@@ -24,7 +24,7 @@ export class SpoolCardEditor extends LitElement {
   private _schema = memoizeOne((showInfoBar: boolean, trayCount: number) => [
     {
       name: "spool",
-      label: "Spool",
+      label: "Carretel",
       selector: {
         device: {
           filter: filterCombinations
@@ -33,7 +33,7 @@ export class SpoolCardEditor extends LitElement {
     },
     { 
       name: "show_info_bar",
-      label: "Show Info Bar",
+      label: "Mostrar barra de informações",
       selector: {
         boolean: true
       }
@@ -41,39 +41,45 @@ export class SpoolCardEditor extends LitElement {
     ...(showInfoBar ? [
         {
           name: "subtitle",
-          label: "Subtitle",
+          label: "Subtítulo",
           selector: { text: {} },
         },
       ] : ""),
     {
       name: "tray",
-      label: "Tray",
+      label: "Bandeja",
       selector: { number: { min: 1, max: trayCount, step: 1 } },
       default: 1,
     },
     {
+      name: "show_slot_number",
+      label: "Mostrar número do slot",
+      selector: { boolean: true },
+      default: true,
+    },
+    {
       name: "spool_label",
-      label: "Spool label",
+      label: "Rótulo do carretel",
       selector: {
         select: {
           mode: "list",
           options: [
-            { label: "Off", value: "none" },
-            { label: "Filament type", value: "type" },
-            { label: "Filament name", value: "name" },
+            { label: "Desligado", value: "none" },
+            { label: "Tipo de filamento", value: "type" },
+            { label: "Nome do filamento", value: "name" },
           ],
         },
       },
     },
     {
       name: "spool_anim_reflection",
-      label: "Active spool animation: Light Reflection",
+      label: "Animação do carretel ativo: reflexo de luz",
       selector: { boolean: true },
       default: true,
     },
     {
       name: "spool_anim_wiggle",
-      label: "Active spool animation: Wiggle",
+      label: "Animação do carretel ativo: balanço",
       selector: { boolean: true },
       default: true,
     },
@@ -89,6 +95,7 @@ export class SpoolCardEditor extends LitElement {
           .hass=${this.hass}
           .data=${{
             ...this._config,
+            show_slot_number: this._config?.show_slot_number !== false,
             spool_label:
               this._config?.label_mode === "none"
                 ? "none"

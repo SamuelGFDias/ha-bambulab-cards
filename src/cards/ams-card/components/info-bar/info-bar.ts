@@ -69,7 +69,7 @@ export class InfoBar extends LitElement {
     if (!status) return nothing;
     return html`<div
       class="info"
-      title="AMS heater"
+      title="Aquecedor do AMS"
       @click="${() => helpers.showEntityMoreInfo(this, { entity_id: status.entityId } as helpers.Entity)}"
     >
       ${this._showIcons
@@ -116,14 +116,14 @@ export class InfoBar extends LitElement {
   #renderZones() {
     return this.#infoBarZones().map((zone) => {
       const dryingState = zone.dryingTime ? this.hass.states[zone.dryingTime.entity_id]?.state : undefined;
-      const name = `Zone ${zone.zone}`;
-      const trays = zone.slots.length ? ` (trays ${zone.slots.join(", ")})` : "";
+      const name = `Zona ${zone.zone}`;
+      const trays = zone.slots.length ? ` (bandejas ${zone.slots.join(", ")})` : "";
       return html`<div class="info zone" title="${name}${trays}">
         <span class="zone-name">Z${zone.zone}</span>
-        ${this.#renderZoneReading(zone.humidity, "mdi:water", `${name} humidity`)}
-        ${this.#renderZoneReading(zone.temperature, "mdi:thermometer", `${name} temperature`)}
+        ${this.#renderZoneReading(zone.humidity, "mdi:water", `${name} umidade`)}
+        ${this.#renderZoneReading(zone.temperature, "mdi:thermometer", `${name} temperatura`)}
         ${Number(dryingState) > 0
-          ? this.#renderZoneReading(zone.dryingTime, "mdi:heat-wave", `${name} drying time left`)
+          ? this.#renderZoneReading(zone.dryingTime, "mdi:heat-wave", `${name} tempo restante de secagem`)
           : nothing}
       </div>`;
     });
@@ -229,7 +229,7 @@ export class InfoBar extends LitElement {
     const value = helpers.getFormattedTime(this.hass, entity.entity_id);
     return html`<div
       class="info"
-      title="Drying time left: ${value}"
+      title="Tempo restante de secagem: ${value}"
       @click="${() => helpers.showEntityMoreInfo(this, entity)}"
     >
       ${this._showIcons

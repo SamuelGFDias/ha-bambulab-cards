@@ -284,7 +284,7 @@ export class A1ScreenCard extends LitElement {
               src="${streamUrl}"
               @error="${this._handleMinimalCameraImageError}"
               @load="${this._handleMinimalCameraImageLoad}"
-              alt="Camera"
+              alt="Câmera"
             />
           </div>
         `;
@@ -302,7 +302,7 @@ export class A1ScreenCard extends LitElement {
               src="${src}"
               @error="${this._handleMinimalCameraImageError}"
               @load="${this._handleMinimalCameraImageLoad}"
-              alt="Camera"
+              alt="Câmera"
             />
           </div>
         `;
@@ -311,7 +311,7 @@ export class A1ScreenCard extends LitElement {
 
     return html`
       <div class="ha-bambulab-ssc-minimal-camera">
-        <div class="ha-bambulab-ssc-minimal-camera-fallback" aria-label="No camera">
+        <div class="ha-bambulab-ssc-minimal-camera-fallback" aria-label="Sem câmera">
           <ha-icon icon="mdi:camera-off-outline"></ha-icon>
         </div>
       </div>
@@ -361,7 +361,7 @@ export class A1ScreenCard extends LitElement {
             src="${coverSrc}"
             @error="${onError}"
             @load="${onLoad}"
-            alt="Cover Image"
+            alt="Imagem de capa"
           />
           <div class="cover-fill-level"></div>
         </div>
@@ -392,11 +392,11 @@ export class A1ScreenCard extends LitElement {
                 src="${coverSrc}"
                 @error="${this._handleMinimalCoverImageError}"
                 @load="${this._handleMinimalCoverImageLoad}"
-                alt="Cover Image"
+                alt="Imagem de capa"
               />
             `
           : html`
-              <div class="ha-bambulab-ssc-minimal-cover-fallback" aria-label="No cover image">
+              <div class="ha-bambulab-ssc-minimal-cover-fallback" aria-label="Sem imagem de capa">
                 <ha-icon icon="mdi:image-outline"></ha-icon>
               </div>
             `}
@@ -578,24 +578,24 @@ export class A1ScreenCard extends LitElement {
   #showConfirmation(action: Exclude<ConfirmationState["action"], null>) {
     const confirmationConfig = {
       stop: {
-        title: "Stop Print",
-        body: "Are you sure you want to stop the current print?",
+        title: "Parar impressão",
+        body: "Tem certeza de que deseja parar a impressão atual?",
       },
       pause: {
-        title: "Pause Print",
-        body: "Are you sure you want to pause the current print?",
+        title: "Pausar impressão",
+        body: "Tem certeza de que deseja pausar a impressão atual?",
       },
       resume: {
-        title: "Resume Print",
-        body: "Are you sure you want to resume printing?",
+        title: "Retomar impressão",
+        body: "Tem certeza de que deseja retomar a impressão?",
       },
       home: {
-        title: "Home Printer",
-        body: "This will bring the heat bed to the nozzle. If there is a model on the heat bed it will collide possibly resulting in damage to the model or the printer.",
+        title: "Posicionar impressora na origem (home)",
+        body: "Isso levará a mesa aquecida até o bico. Se houver um modelo sobre a mesa, ele colidirá, o que pode danificar o modelo ou a impressora.",
       },
       move: {
-        title: "Move Printer Axes",
-        body: "Moving an axis does not home the printer first. If it has not been homed since it was turned on, it doesn't know where its axes are and the heat bed or toolhead can collide with something, possibly resulting in damage. Move the axes at your own risk. Once confirmed, this warning will not be shown again in this browser.",
+        title: "Mover eixos da impressora",
+        body: "Mover um eixo não leva a impressora à origem (home) antes. Se ela não passou pelo home desde que foi ligada, não sabe onde estão seus eixos e a mesa aquecida ou o cabeçote podem colidir com algo, causando danos. Mova os eixos por sua conta e risco. Depois de confirmado, este aviso não será mostrado novamente neste navegador.",
       },
     };
 
@@ -710,8 +710,8 @@ export class A1ScreenCard extends LitElement {
             <confirmation-prompt
               .title=${this.confirmation.title}
               .body=${this.confirmation.body}
-              .primaryActionText="Confirm"
-              .secondaryActionText="Cancel"
+              .primaryActionText="Confirmar"
+              .secondaryActionText="Cancelar"
               .dangerous=${this.confirmation.action === "stop"}
               .primaryAction=${this.#handleConfirm.bind(this)}
               .secondaryAction=${this.#handleDismiss.bind(this)}
@@ -891,11 +891,11 @@ export class A1ScreenCard extends LitElement {
         <div class="ha-bambulab-ssc-preview-and-status">
           <div class="ha-bambulab-ssc-preview">
             ${this.videoMaximized ? nothing : html`
-            <button class="video-toggle-button" @click="${this.#toggleVideoFeed}" title="${this.showVideoFeed ? 'Return to cover image' : 'Show video feed'}">
+            <button class="video-toggle-button" @click="${this.#toggleVideoFeed}" title="${this.showVideoFeed ? 'Voltar à imagem de capa' : 'Mostrar imagem da câmera'}">
               <ha-icon icon="${this.showVideoFeed ? 'mdi:camera' : 'mdi:video'}"></ha-icon>
             </button>
             ${this.hideControls ? html`
-            <button class="sensor-toggle-button" @click="${this.#toggleExtraControls}" title="Show other sensors">
+            <button class="sensor-toggle-button" @click="${this.#toggleExtraControls}" title="Mostrar outros sensores">
               <ha-icon icon="mdi:swap-horizontal"></ha-icon>
             </button>
             ` : nothing}
@@ -906,14 +906,14 @@ export class A1ScreenCard extends LitElement {
                   ${videoHtml}
                   ${this.videoMaximized ?
                   html`
-                    <button class="video-minimize-btn" @click="${this.#minimizeVideo}" title="Restore video">
+                    <button class="video-minimize-btn" @click="${this.#minimizeVideo}" title="Restaurar vídeo">
                       <ha-icon icon="mdi:arrow-collapse" class="mirrored"></ha-icon>
                     </button>
-                    <button class="video-maximizefull-btn" @click="${this.#toggleMaximizeVideoFully}" title="Maximize video">
+                    <button class="video-maximizefull-btn" @click="${this.#toggleMaximizeVideoFully}" title="Maximizar vídeo">
                       <ha-icon icon="${this.videoFullyMaximized ? 'mdi:arrow-collapse-all' : 'mdi:arrow-expand-all'}"></ha-icon>
                     </button>`
                   : html`
-                    <button class="video-maximize-btn" @click="${this.#maximizeVideo}" title="Maximize video">
+                    <button class="video-maximize-btn" @click="${this.#maximizeVideo}" title="Maximizar vídeo">
                       <ha-icon icon="mdi:arrow-expand" class="mirrored"></ha-icon>
                     </button>`
                   }
@@ -936,10 +936,10 @@ export class A1ScreenCard extends LitElement {
                             src="${coverSrc}"
                             @error="${this._handleCoverImageError}"
                             @load="${this._handleCoverImageLoad}"
-                            alt="Cover Image" />
+                            alt="Imagem de capa" />
                         `
                       : html`
-                          <div class="cover-image-fallback" aria-label="No cover image">
+                          <div class="cover-image-fallback" aria-label="Sem imagem de capa">
                             <ha-icon icon="mdi:image-outline"></ha-icon>
                           </div>
                         `}
@@ -985,13 +985,13 @@ export class A1ScreenCard extends LitElement {
         `}
         ${secondLight ? html`
           <button class="ha-bambulab-ssc-control-button ${this.#state("second_light")}"
-            title="${this.#attribute("second_light", "friendly_name") ?? "Second light"}"
+            title="${this.#attribute("second_light", "friendly_name") ?? "Segunda luz"}"
             ?disabled="${helpers.isEntityUnavailable(this._hass, secondLight)}"
             @click="${() => helpers.toggleLight(this._hass, secondLight)}">
             <ha-icon icon="mdi:lamp"></ha-icon>
           </button>
         ` : nothing}
-        <button class="ha-bambulab-ssc-control-button" @click="${this.#showFileCache}" title="Show print history/timelapse">
+        <button class="ha-bambulab-ssc-control-button" @click="${this.#showFileCache}" title="Mostrar histórico de impressões/timelapse">
           <ha-icon icon="mdi:list-box-outline"></ha-icon>
         </button>
         <button
@@ -1024,7 +1024,7 @@ export class A1ScreenCard extends LitElement {
     const hasPower = !!this._deviceEntities["power"]?.entity_id;
     return html`
       <div class="ha-bambulab-ssc-control-buttons">
-        <button class="ha-bambulab-ssc-control-button" ?disabled="${this.#isControlsPageDisabled()}" @click="${this.#showControlsPage}" title="Show control page">
+        <button class="ha-bambulab-ssc-control-button" ?disabled="${this.#isControlsPageDisabled()}" @click="${this.#showControlsPage}" title="Mostrar página de controles">
           <ha-icon icon="mdi:camera-control"></ha-icon>
         </button>
         <button
@@ -1033,12 +1033,12 @@ export class A1ScreenCard extends LitElement {
           @click="${() => this.#showSkipObjects()}">
           <ha-icon icon="mdi:debug-step-over"></ha-icon>
         </button>
-        <button class="ha-bambulab-ssc-control-button" @click="${this.#openDevicePage}" title="Show Home Assistant device page">
+        <button class="ha-bambulab-ssc-control-button" @click="${this.#openDevicePage}" title="Mostrar página do dispositivo no Home Assistant">
           <ha-icon icon="mdi:dots-horizontal"></ha-icon>
         </button>
         ${hasPower ? html`
           <button class="ha-bambulab-ssc-control-button power-button ${this.#state('power') === 'on' ? 'on' : 'off'}" @click=${() => this.#clickEntity("power", true)}
-            title="Power">
+            title="Energia">
             <ha-icon icon="mdi:power" class="power-icon"></ha-icon>
           </button>
         ` : html`
@@ -1634,7 +1634,7 @@ export class A1ScreenCard extends LitElement {
       this.confirmation = {
         show: true,
         action: null,
-        title: "Error",
+        title: "Erro",
         body: callResult.response.Error
       };
     }

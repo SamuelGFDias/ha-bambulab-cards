@@ -108,7 +108,7 @@ export class SkipObjects extends LitElement {
     return html`
       <div class="popup-content">
         <p>
-          Select the object(s) you want to skip printing by tapping them in the image or the list.
+          Selecione o(s) objeto(s) que deseja pular na impressão tocando neles na imagem ou na lista.
         </p>
         <div id="image-container">
           <img id="build-plate" src="${BUILD_PLATE_IMAGE}" />
@@ -129,7 +129,7 @@ export class SkipObjects extends LitElement {
                         .checked="${item.to_skip}"
                         @change="${(e: Event) => this.#toggleCheckbox(e, key)}"
                       />
-                      ${item.skipped ? item.name + " (already skipped)" : item.name}
+                      ${item.skipped ? item.name + " (já pulado)" : item.name}
                     </label>
                     <br />
                   </div>
@@ -414,10 +414,10 @@ export class SkipObjects extends LitElement {
   render() {
     return html`
       <confirmation-prompt
-        title="Skip Objects"
+        title="Pular objetos"
         .body=${this.#body()}
-        primaryActionText="Skip"
-        secondaryActionText="Cancel"
+        primaryActionText="Pular"
+        secondaryActionText="Cancelar"
         .primaryAction=${this.#callSkipObjectsService.bind(this)}
         .secondaryAction=${this.secondaryAction}
         .onClose=${this.onClose}

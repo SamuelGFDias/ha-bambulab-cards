@@ -17,8 +17,8 @@ import BUILD_PLATE_IMAGE from "../../images/build_plate.svg";
 
 registerCustomCard({
   type: PRINT_CONTROL_CARD_NAME,
-  name: "Bambu Lab Print Control Card",
-  description: "Control card for Bambu Lab Printers",
+  name: "Bambu Lab - Cartão de controle da impressão",
+  description: "Cartão de controle para impressoras Bambu Lab",
 });
 
 const ENTITYLIST: string[] = [
@@ -90,7 +90,7 @@ export class PrintControlCard extends LitElement {
     this._device_id = config.printer;
 
     if (!config.printer) {
-      throw new Error("You need to select a Printer");
+      throw new Error("Você precisa selecionar uma impressora");
     }
 
     if (this._hass) {
@@ -365,7 +365,7 @@ export class PrintControlCard extends LitElement {
       this._clickButton(this.#entityList["pause"]);
     };
     this._confirmationDialogBody =
-      "Are you sure you want to pause the print. This may cause quality issues.";
+      "Tem certeza de que deseja pausar a impressão? Isso pode causar problemas de qualidade.";
     this._confirmationDialogVisible = true;
   }
 
@@ -374,7 +374,7 @@ export class PrintControlCard extends LitElement {
       this._clickButton(this.#entityList["stop"]);
     };
     this._confirmationDialogBody =
-      "Are you sure you want to stop the print. This cannot be reversed.";
+      "Tem certeza de que deseja parar a impressão? Isso não pode ser desfeito.";
     this._confirmationDialogVisible = true;
   }
 
@@ -439,7 +439,7 @@ export class PrintControlCard extends LitElement {
       return html`
         <ha-dialog id="confirmation-popup" open="true" heading="title">
           <ha-dialog-header slot="heading">
-            <div slot="title">Please confirm</div>
+            <div slot="title">Confirme</div>
           </ha-dialog-header>
           <div class="content">${this._confirmationDialogBody}</div>
 
@@ -450,14 +450,14 @@ export class PrintControlCard extends LitElement {
               this.#confirmationAction();
               this._confirmationDialogVisible = false;
             }}"
-            >Confirm</mwc-button
+            >Confirmar</mwc-button
           >
           <mwc-button
             slot="secondaryAction"
             @click="${() => {
               this._confirmationDialogVisible = false;
             }}"
-            >Cancel</mwc-button
+            >Cancelar</mwc-button
           >
 
           <ha-dialog-footer slot="footer">
@@ -468,14 +468,14 @@ export class PrintControlCard extends LitElement {
                 this.#confirmationAction();
                 this._confirmationDialogVisible = false;
               }}"
-              >Confirm</ha-button
+              >Confirmar</ha-button
             >
             <ha-button
               slot="secondaryAction"
               @click="${() => {
                 this._confirmationDialogVisible = false;
               }}"
-              >Cancel</ha-button
+              >Cancelar</ha-button
             >
           </ha-dialog-footer>
         </ha-dialog>
@@ -490,11 +490,11 @@ export class PrintControlCard extends LitElement {
       <div class="popup-container" style="display: ${this._popupVisible ? "block" : "none"};">
         <div class="popup-background" @click="${this._cancelPopup}"></div>
         <div class="popup">
-          <div class="popup-header">Skip Objects</div>
+          <div class="popup-header">Pular objetos</div>
           <div class="popup-content">
             <p>
-              Select the object(s) you want to skip printing by tapping them in the image or the
-              list.
+              Selecione o(s) objeto(s) que deseja pular na impressão tocando neles na imagem ou na
+              lista.
             </p>
             <div id="image-container">
               <img id="build-plate" src="${BUILD_PLATE_IMAGE}" />
@@ -514,7 +514,7 @@ export class PrintControlCard extends LitElement {
                         .checked="${item.to_skip}"
                         @change="${(e: Event) => this._toggleCheckbox(e, key)}"
                       />
-                      ${item.skipped ? item.name + " (already skipped)" : item.name}
+                      ${item.skipped ? item.name + " (já pulado)" : item.name}
                     </label>
                     <br />
                   </div>
@@ -522,13 +522,13 @@ export class PrintControlCard extends LitElement {
               })}
             </div>
             <div class="popup-button-container">
-              <ha-button class="ha-button" @click="${this._cancelPopup}"> Cancel </ha-button>
+              <ha-button class="ha-button" @click="${this._cancelPopup}"> Cancelar </ha-button>
               <ha-button
                 class="ha-button"
                 @click="${this._callSkipObjectsService}"
                 ?disabled="${this._isSkipButtonDisabled}"
               >
-                Skip
+                Pular
               </ha-button>
             </div>
           </div>

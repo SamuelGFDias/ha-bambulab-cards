@@ -23,7 +23,7 @@ export class ExampleCardEditor extends LitElement {
   private _schema = memoizeOne((hideHeader: boolean) => [
     {
       name: "show_header",
-      label: "Show Header",
+      label: "Mostrar cabeçalho",
       type: "grid",
       selector: { boolean: {} },
     },
@@ -31,19 +31,19 @@ export class ExampleCardEditor extends LitElement {
       ? ([
           {
             name: "header",
-            label: "Header",
+            label: "Cabeçalho",
             selector: { text: {} },
           },
         ] as const)
       : []),
     {
       name: "subtitle",
-      label: "Subtitle",
+      label: "Subtítulo",
       selector: { text: {} },
     },
     {
       name: "printer",
-      label: "Printer",
+      label: "Impressora",
       selector: { device: { filter: filterCombinations } },
     },
   ]);

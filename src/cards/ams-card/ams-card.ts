@@ -16,8 +16,8 @@ import { resolveInfoOptions } from "../../utils/info-options";
 
 registerCustomCard({
   type: AMS_CARD_NAME,
-  name: "Bambu Lab AMS Spool Card",
-  description: "Card for AMS entity",
+  name: "Bambu Lab - Cartão de carretéis do AMS",
+  description: "Cartão com os carretéis do AMS",
 });
 
 const ENTITYLIST: string[] = [
@@ -55,6 +55,7 @@ export class AMS_CARD extends LitElement {
   @state() private _spoolAnimReflection;
   @state() private _spoolAnimWiggle;
   @state() private _showRemaining = true;
+  @state() private _showSlotNumber = true;
   private _entityList: { [key: string]: helpers.Entity } = {};
   private _trays: { tray: number; spool: helpers.Entity }[] = [];
   private _zonesKey?: string;
@@ -156,7 +157,7 @@ export class AMS_CARD extends LitElement {
 
   setConfig(config) {
     if (!config.ams) {
-      throw new Error("You need to select an AMS");
+      throw new Error("Você precisa selecionar um AMS");
     }
 
     this._deviceId = config.ams;
@@ -169,6 +170,7 @@ export class AMS_CARD extends LitElement {
     this._spoolAnimReflection = (config.spool_anim_reflection == undefined) ? true : config.spool_anim_reflection;
     this._spoolAnimWiggle = config.spool_anim_wiggle == undefined ? false : config.spool_anim_wiggle;
     this._showRemaining = config.show_remaining !== false;
+    this._showSlotNumber = config.show_slot_number !== false;
     this._showHumidityPercentage = (config.show_humidity_percentage == undefined) ? true : config.show_humidity_percentage;
     this._customHumidity = config.custom_humidity === "" ? nothing : config.custom_humidity;
     this._customTemperature =
@@ -240,6 +242,8 @@ export class AMS_CARD extends LitElement {
         heaterPower: this._entityList["ams_heater_power"],
         heaterDrying: this._entityList["ams_heater_drying"],
         spools: this._trays.map((t) => t.spool),
+        // The tray number of each spool, shown on it
+        slotNumbers: Object.fromEntries(this._trays.map((t) => [t.spool.entity_id, t.tray])),
         zones: [],
         dryingTime: this._isAms3h3p() ? undefined : this._entityList["remaining_drying_time"],
         type: device.model?.toUpperCase() ?? "",
@@ -275,7 +279,7 @@ export class AMS_CARD extends LitElement {
     if (!this._device()) {
       return html`
         <ha-card class="ha-bambulab-ams-card-unavailable">
-          <div class="unavailable">AMS not available</div>
+          <div class="unavailable">AMS indisponível</div>
         </ha-card>
       `;
     }
@@ -297,6 +301,7 @@ export class AMS_CARD extends LitElement {
         .spoolAnimReflection=${this._spoolAnimReflection}
         .spoolAnimWiggle=${this._spoolAnimWiggle}
         .showRemaining=${this._showRemaining}
+        .showSlotNumber=${this._showSlotNumber}
       />
     `;
   }

@@ -6,7 +6,7 @@ import { FILAMENT_INVENTORY_CARD_EDITOR_NAME } from "./const";
 
 const schema = [{
   name: "inventory",
-  label: "Filament Inventory",
+  label: "Inventário de filamentos",
   selector: { device: { filter: [{ manufacturer: MANUFACTURER, model: "Filament Manager" }] } },
 }];
 

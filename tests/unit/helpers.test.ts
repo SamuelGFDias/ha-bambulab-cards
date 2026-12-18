@@ -10,7 +10,7 @@ describe("time formatting", () => {
   it("formats remaining minutes", () => {
     expect(formatTimeRemaining(0)).toBe("0m");
     expect(formatTimeRemaining(45)).toBe("45m");
-    expect(formatTimeRemaining(120)).toBe("2hr");
+    expect(formatTimeRemaining(120)).toBe("2h");
   });
 
   it("formats durations with days and hours", () => {

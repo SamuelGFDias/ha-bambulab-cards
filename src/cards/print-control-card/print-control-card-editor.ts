@@ -12,7 +12,7 @@ const filterCombinations = PRINTER_MODELS.map((model) => ({
 const NEW_SCHEMA = [
   {
     name: "printer",
-    label: "Printer",
+    label: "Impressora",
     selector: { device: { filter: filterCombinations } },
   },
 ];
